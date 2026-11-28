@@ -3,6 +3,8 @@ import { defineConfig } from "cypress";
 export default defineConfig({
   video: false,
   screenshotOnRunFailure: true,
+  // En carpetas de OneDrive, mandar los pantallazos viejos a la papelera falla y tumba la corrida.
+  trashAssetsBeforeRuns: false,
   // Pruebas unitarias (sección 2.3) e integración de módulos de la capa de presentación (CI-A01)
   component: {
     devServer: { framework: "react", bundler: "vite" },

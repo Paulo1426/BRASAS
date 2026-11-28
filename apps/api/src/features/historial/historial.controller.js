@@ -7,8 +7,10 @@ const getHistorial = async (req, res) => {
     page  = 1,
     limit = 20,
   } = req.query;
+  // DEF-02: el frontend envía "accion"; la API documenta "tipo_accion". Se aceptan ambos.
+  const accion = tipo_accion || req.query.accion;
 
-  if (tipo_accion && !historialService.VALID_TIPOS.includes(tipo_accion)) {
+  if (accion && !historialService.VALID_TIPOS.includes(accion)) {
     return res.status(400).json({
       message: `tipo_accion inválido. Permitidos: ${historialService.VALID_TIPOS.join(', ')}`,
     });
@@ -24,7 +26,7 @@ const getHistorial = async (req, res) => {
       req.user.rol,
       req.user.id,
       req.user.local_id,
-      { usuario_id, rol, tipo_accion, entidad, fecha_inicio, fecha_fin, page, limit },
+      { usuario_id, rol, accion, entidad, fecha_inicio, fecha_fin, page, limit },
     );
     res.status(200).json(result);
   } catch (error) {

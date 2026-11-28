@@ -107,7 +107,8 @@ export const MenuFormModal = ({ isOpen, editing, isLoading, allInsumos, categori
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const insumosValidos = insumos.filter(i => i.insumo_id);
+    // La cantidad se guarda como texto mientras se escribe ("0." → "0.3") y se convierte al enviar.
+    const insumosValidos = insumos.filter(i => i.insumo_id).map(i => ({ ...i, cantidad_requerida: Number(i.cantidad_requerida) }));
     if (insumosValidos.length === 0) {
       setError("Debés agregar al menos un insumo antes de guardar el producto.");
       return;
@@ -256,7 +257,7 @@ export const MenuFormModal = ({ isOpen, editing, isLoading, allInsumos, categori
                           min={isUnidad(ins.insumo_id) ? "1" : "0.01"}
                           step={isUnidad(ins.insumo_id) ? "1" : "0.01"}
                           value={ins.cantidad_requerida}
-                          onChange={e => updateInsumo(idx, "cantidad_requerida", Number(e.target.value))}
+                          onChange={e => updateInsumo(idx, "cantidad_requerida", e.target.value)}
                           className="w-20 bg-white/[0.04] border border-white/[0.07] rounded-lg px-2 py-1.5 text-xs text-[#2a1810] outline-none text-center focus:border-orange-500/40" />
                         {ins.insumo_id && (
                           <span className="text-[10px] text-white/30">{getUnidad(ins.insumo_id)}</span>

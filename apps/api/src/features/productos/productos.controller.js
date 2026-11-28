@@ -2,11 +2,18 @@ const productosService   = require('./productos.service');
 const historialService   = require('../historial/historial.service');
 const { TIPOS_ACCION, ENTIDADES } = require('../../shared/constants/audit');
 
+// DEF-03 (RF-09): el EMPLEADO no debe recibir costo ni margen.
+const sinCostos = (rol, p) => {
+  if (rol !== 'EMPLEADO' || !p) return p;
+  const { costo_produccion, margen, porcentaje_margen, insumos, ...visible } = p;
+  return visible;
+};
+
 const getProductos = async (req, res) => {
   try {
     const { categoria_id, limit, offset } = req.query;
     const productos = await productosService.getAll({ categoria_id, limit, offset, local_id: req.user.local_id });
-    res.status(200).json(productos);
+    res.status(200).json(productos.map((p) => sinCostos(req.user.rol, p)));
   } catch (error) {
     console.error('Error getting productos:', error);
     res.status(500).json({ message: 'Error interno del servidor' });
@@ -18,7 +25,7 @@ const getProductoById = async (req, res) => {
   try {
     const producto = await productosService.getById(id, req.user.local_id);
     if (!producto) return res.status(404).json({ message: 'Producto no encontrado' });
-    res.status(200).json(producto);
+    res.status(200).json(sinCostos(req.user.rol, producto));
   } catch (error) {
     console.error('Error getting producto:', error);
     res.status(500).json({ message: 'Error interno del servidor' });
