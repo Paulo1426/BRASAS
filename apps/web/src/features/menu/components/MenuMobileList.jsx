@@ -21,6 +21,7 @@ export const MenuMobileList = ({ items, onEdit, onDelete, onDuplicate }) => (
               </span></span>
             </div>
           )}
+          {onEdit && (
           <div className="flex gap-2 mt-3 pt-3 border-t border-white/[0.04]">
             <button onClick={() => onDuplicate(item)} className="py-2 px-3 bg-orange-500/8 text-orange-400/70 rounded-xl text-xs hover:bg-orange-500/15 transition-all font-body" title="Duplicar">
               Copiar
@@ -32,6 +33,7 @@ export const MenuMobileList = ({ items, onEdit, onDelete, onDuplicate }) => (
               Eliminar
             </button>
           </div>
+          )}
         </div>
       );
     })}

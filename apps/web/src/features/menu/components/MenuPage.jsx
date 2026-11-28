@@ -145,7 +145,7 @@ export const MenuPage = ({ readOnly = false }) => {
         ) : (
           <>
             <MenuMobileList items={filtered} onEdit={readOnly ? null : openEdit} onDelete={readOnly ? null : handleDelete} onDuplicate={readOnly ? null : handleDuplicate} />
-            <MenuTable      items={filtered} onEdit={readOnly ? null : openEdit} onDelete={readOnly ? null : handleDelete} onDuplicate={readOnly ? null : handleDuplicate} />
+            <MenuTable      items={filtered} readOnly={readOnly} onEdit={readOnly ? null : openEdit} onDelete={readOnly ? null : handleDelete} onDuplicate={readOnly ? null : handleDuplicate} />
           </>
         )}
       </div>

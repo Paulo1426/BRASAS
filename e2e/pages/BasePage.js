@@ -15,10 +15,19 @@ export class BasePage {
     return el;
   }
 
+  // Reintenta mientras un modal que se cierra o una animación tape el elemento (ElementClickIntercepted).
   async click(locator) {
-    const el = await this.visible(locator);
-    await this.driver.wait(until.elementIsEnabled(el), TIMEOUT);
-    await el.click();
+    await this.driver.wait(async () => {
+      try {
+        const el = await this.visible(locator);
+        if (!(await el.isEnabled())) return false;
+        await el.click();
+        return true;
+      } catch (e) {
+        if (["ElementClickInterceptedError", "StaleElementReferenceError"].includes(e.name)) return false;
+        throw e;
+      }
+    }, TIMEOUT);
   }
 
   async escribir(locator, texto) {
