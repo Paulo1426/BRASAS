@@ -48,6 +48,8 @@ Doble clic en cada archivo. Cada uno se detiene entre pasos para tomar la eviden
 `06-selenium-modulos.bat firefox` (o `edge`) corre las pruebas por módulo en otro navegador.
 `08-jmeter.bat rp02` abre el plan de creación concurrente de pedidos (crea pedidos reales).
 
+`08-jmeter.bat cli` corre el mismo plan sin interfaz (`-n`) y deja el `.jtl` y el informe HTML en `docs/resultados/jmeter/corrida-<fecha>-<usuarios>u`. Para RP-03 (estrés) cambie `JM_USUARIOS` en `datos-prueba.bat` a 50, 100 y 150 y repita. `08-jmeter.bat cli rp02` hace lo mismo con RP02.jmx.
+
 ## 3. Cambiar los datos de prueba
 
 Todos los valores están en **`datos-prueba.bat`**, en cuatro bloques señalados:

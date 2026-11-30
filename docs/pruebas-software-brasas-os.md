@@ -4607,7 +4607,7 @@ La Tabla Tabla 221 presenta el diseño, la ejecución y la evaluación de la pru
    │       └── JSR223 PostProcessor (Groovy):
    │             props.put("TOKEN_JEFE", vars.get("TOKEN_JEFE")); props.put("TOKEN_EMP", vars.get("TOKEN_EMP"))
    ├── Thread Group "RP-01 Consultas Jefe"
-   │   │   Threads=${__P(usuarios,20)} · Ramp-up=${__P(rampa,20)} · Loop=${__P(iteraciones,10)}
+   │   │   Threads=${__P(USERS,20)} · Ramp-up=${__P(RAMP,10)} · Loop=${__P(LOOPS,20)}
    │   ├── HTTP Header Manager: Authorization = Bearer ${__P(TOKEN_JEFE)}
    │   ├── GET /api/v1/pedidos/todos                     (Módulo 1)
    │   ├── GET /api/v1/inventario/insumos                (Módulo 2)
@@ -4625,16 +4625,16 @@ La Tabla Tabla 221 presenta el diseño, la ejecución y la evaluación de la pru
    └── View Results Tree   (solo para depurar; deshabilitar durante la carga)
    ```
    El *setUp Thread Group* se ejecuta antes que los demás, y las propiedades (`__P`) comparten el token entre grupos.
-3. **Depurar** en la GUI con `usuarios=1` y revisar *View Results Tree*: todo debe estar en verde. Guardar como `apps/api/tests/performance/Brasas-Rendimiento.jmx`.
+3. **Depurar** en la GUI con `usuarios=1` y revisar *View Results Tree*: todo debe estar en verde. Guardar como `docs/resultados/jmeter/Brasas-Rendimiento.jmx`.
 4. **Ejecutar en modo CLI.** Es una buena práctica porque la GUI consume recursos y distorsiona la medición. Los umbrales APDEX se alinean con RNF-05:
    ```bash
    jmeter -n -t Brasas-Rendimiento.jmx -l resultados/rp01.jtl -e -o resultados/rp01-html ^
-     -Jusuarios=20 -Jrampa=20 -Jiteraciones=10 ^
+     -JUSERS=20 -JRAMP=10 -JLOOPS=20 ^
      -Jjmeter.reportgenerator.apdex_satisfied_threshold=1000 ^
      -Jjmeter.reportgenerator.apdex_tolerated_threshold=3000
    ```
    En PowerShell, `^` se reemplaza por `` ` ``. La carpeta de salida `-o` no debe existir.
-5. **RP-03 Estrés.** Repetir con `-Jusuarios=50`, `100` y `150`, usando otra carpeta `-o` en cada corrida. El punto de quiebre es el primer escalón que incumple el criterio.
+5. **RP-03 Estrés.** Repetir con `-JUSERS=50`, `100` y `150`, usando otra carpeta `-o` en cada corrida. El punto de quiebre es el primer escalón que incumple el criterio.
 6. **Analizar** `resultados/rp01-html/index.html`: APDEX, tabla *Statistics* por endpoint, *Response Times Percentiles* y *Transactions per Second*.
 
 **Tabla 222**
