@@ -31,7 +31,8 @@ echo.
 echo ===== PASO 4: Repetir limpio =====
 echo   - Boton "Clear All" (Ctrl+E) antes de cada corrida.
 pause
-start "" "%JMETER_HOME%\bin\jmeter.bat" -t "%PLAN%" -JUSERS=%JM_USUARIOS% -JRAMP=%JM_RAMPA% -JLOOPS=%JM_REPETICIONES% -JJEFE_EMAIL=%JEFE_EMAIL% -JJEFE_PASS=%JEFE_PASS%
+rem jmeter.bat va sin comillas (con /d): si va entre comillas junto a "%PLAN%", cmd borra comillas y la ruta queda rota
+start "" /d "%JMETER_HOME%\bin" jmeter.bat -t "%PLAN%" -JUSERS=%JM_USUARIOS% -JRAMP=%JM_RAMPA% -JLOOPS=%JM_REPETICIONES% -JJEFE_EMAIL=%JEFE_EMAIL% -JJEFE_PASS=%JEFE_PASS%
 goto :eof
 
 :cli
