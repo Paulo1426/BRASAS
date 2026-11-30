@@ -9,10 +9,14 @@
     "test:firefox": "cross-env BROWSER=firefox npm test",
     "test:edge": "cross-env BROWSER=edge npm test",
     "test:responsive": "node --test specs/responsive.test.js",
-    "test:modulos": "node --test --test-concurrency=1 specs/modulos.test.js"
+    "test:modulos": "node --test --test-concurrency=1 specs/modulos.test.js",
+    "lighthouse": "node support/lighthouse.js"
   },
   "devDependencies": {
+    "chrome-launcher": "^1.2.3",
     "cross-env": "^10.1.0",
+    "lighthouse": "^13.6.0",
+    "puppeteer-core": "^25.19.0",
     "selenium-webdriver": "^4.51.0"
   }
 }

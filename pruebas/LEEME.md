@@ -44,6 +44,7 @@ Doble clic en cada archivo. Cada uno se detiene entre pasos para tomar la eviden
 | `07-selenium-responsive.bat` | Pantallas a 768 px | Sí |
 | `08-jmeter.bat` | Abre JMeter con el plan cargado y explica el paso a paso | Sí |
 | `09-zap-pasivo.bat` | Escaneo pasivo con ZAP e informe gráfico en PDF | Sí |
+| `10-lighthouse.bat` | Lighthouse US-01 a US-06 (Jefe y Empleado, escritorio y móvil); resumen en `e2e/evidencias/lighthouse/index.html` | Sí |
 
 `06-selenium-modulos.bat firefox` (o `edge`) corre las pruebas por módulo en otro navegador.
 `08-jmeter.bat rp02` abre el plan de creación concurrente de pedidos (crea pedidos reales).
