@@ -1,6 +1,6 @@
 import { FaEdit, FaTimes, FaTrophy, FaCopy } from "react-icons/fa";
 
-export const MenuTable = ({ items, onEdit, onDelete, onDuplicate }) => (
+export const MenuTable = ({ items, readOnly = false, onEdit, onDelete, onDuplicate }) => (
   <div className="hidden md:block animate-fade-in-up opacity-0 stagger-2">
     <div className="glass rounded-2xl overflow-hidden">
       <table className="w-full">
@@ -9,10 +9,12 @@ export const MenuTable = ({ items, onEdit, onDelete, onDuplicate }) => (
             <th className="text-left px-6 py-4 text-xs font-medium text-white/30 font-body uppercase tracking-wider">Producto</th>
             <th className="text-left px-6 py-4 text-xs font-medium text-white/30 font-body uppercase tracking-wider">Categoría</th>
             <th className="text-right px-6 py-4 text-xs font-medium text-white/30 font-body uppercase tracking-wider">Precio Venta</th>
-            <th className="text-right px-6 py-4 text-xs font-medium text-white/30 font-body uppercase tracking-wider">Costo Prod.</th>
-            <th className="text-right px-6 py-4 text-xs font-medium text-white/30 font-body uppercase tracking-wider">Margen</th>
-            <th className="text-right px-6 py-4 text-xs font-medium text-white/30 font-body uppercase tracking-wider">%</th>
-            <th className="text-right px-6 py-4 w-24"></th>
+            {!readOnly && (<>
+              <th className="text-right px-6 py-4 text-xs font-medium text-white/30 font-body uppercase tracking-wider">Costo Prod.</th>
+              <th className="text-right px-6 py-4 text-xs font-medium text-white/30 font-body uppercase tracking-wider">Margen</th>
+              <th className="text-right px-6 py-4 text-xs font-medium text-white/30 font-body uppercase tracking-wider">%</th>
+              <th className="text-right px-6 py-4 w-24"></th>
+            </>)}
           </tr>
         </thead>
         <tbody>
@@ -35,6 +37,7 @@ export const MenuTable = ({ items, onEdit, onDelete, onDuplicate }) => (
                 <td className="px-6 py-4 text-right">
                   <span className="text-sm font-number text-[#2a1810]">${item.precio_venta?.toLocaleString()}</span>
                 </td>
+                {!readOnly && (<>
                 <td className="px-6 py-4 text-right">
                   <span className="text-sm font-number text-white/50">
                     {item.costo_produccion != null ? `$${item.costo_produccion.toLocaleString()}` : "—"}
@@ -64,6 +67,7 @@ export const MenuTable = ({ items, onEdit, onDelete, onDuplicate }) => (
                     </button>
                   </div>
                 </td>
+                </>)}
               </tr>
             );
           })}

@@ -9,7 +9,9 @@ export const USUARIOS = {
 };
 
 // Datos semilla que crea support/seed.js
+// (se cambian en pruebas\datos-prueba.bat)
+const env = process.env;
 export const DATOS = {
-  insumo:   { nombre: "Punta de anca (prueba)", costo: 30000 },
-  producto: { nombre: "Churrasco 400 g (prueba)", precio: 45000, kg: 0.4 },
+  insumo:   { nombre: env.INSUMO_NOMBRE ?? "Punta de anca (prueba)", costo: Number(env.INSUMO_COSTO ?? 30000) },
+  producto: { nombre: env.PRODUCTO_NOMBRE ?? "Churrasco 400 g (prueba)", precio: Number(env.PRODUCTO_PRECIO ?? 45000), kg: Number(env.PRODUCTO_KG ?? 0.4) },
 };

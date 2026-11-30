@@ -108,7 +108,7 @@ export const OrderCard = ({ order, onStatusChange, onCancel }) => {
               <span className="font-mono text-white/40">${Math.round(totalCost).toLocaleString("es-CO")}</span>
             </div>
           )}
-          {margen !== 0 && (
+          {totalCost > 0 && (
             <div className="flex justify-between text-sm pt-1 border-t border-white/[0.04]">
               <span className="text-white/40">Margen estimado</span>
               <span className={`font-mono font-medium ${margen > 0 ? "text-emerald-400" : "text-red-400"}`}>
