@@ -48,9 +48,12 @@ def por_proxy(metodo, url, cuerpo=None, token=None):
 
 
 def escanear():
-    print("1/5 Iniciando ZAP en modo daemon (puerto 8090)...")
-    zap_proc = subprocess.Popen([ZAP_BAT, "-daemon", "-port", "8090", "-config", "api.disablekey=true",
-                                 "-config", "ascan.enabled=false"], cwd=os.path.dirname(ZAP_BAT),
+    # ZAP_VISIBLE=1 (09-zap-pasivo.bat ver): abre la ventana de ZAP y la deja abierta para mostrar sitios y alertas.
+    visible = os.environ.get("ZAP_VISIBLE") == "1"
+    print(f"1/5 Iniciando ZAP {'con ventana' if visible else 'en modo daemon'} (puerto 8090)...")
+    zap_proc = subprocess.Popen([ZAP_BAT, *([] if visible else ["-daemon"]), "-port", "8090",
+                                 "-config", "api.disablekey=true", "-config", "ascan.enabled=false",
+                                 "-config", "database.newsessionprompt=false"], cwd=os.path.dirname(ZAP_BAT),
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, shell=True)
     esperar_zap()
     zap("core/action/newSession", overwrite="true")
@@ -69,6 +72,8 @@ def escanear():
     while int(zap("pscan/view/recordsToScan")["recordsToScan"]) > 0:
         time.sleep(2)
     alertas = zap("core/view/alerts", baseurl="", start="0", count="5000")["alerts"]
+    if visible:
+        return alertas
     try:
         zap("core/action/shutdown")
     except Exception:

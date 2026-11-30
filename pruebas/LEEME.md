@@ -50,6 +50,16 @@ Doble clic en cada archivo. Cada uno se detiene entre pasos para tomar la eviden
 
 `08-jmeter.bat cli` corre el mismo plan sin interfaz (`-n`) y deja el `.jtl` y el informe HTML en `docs/resultados/jmeter/corrida-<fecha>-<usuarios>u`. Para RP-03 (estrés) cambie `JM_USUARIOS` en `datos-prueba.bat` a 50, 100 y 150 y repita. `08-jmeter.bat cli rp02` hace lo mismo con RP02.jmx.
 
+### Ver las herramientas en vivo
+
+| Herramienta | Cómo verla |
+|---|---|
+| Cypress | En `apps/web`: `npx cypress open --e2e --browser chrome` y clic en `sistema.cy.js` (requiere Cypress 16.4 o superior con Chrome 158) |
+| Selenium | `06-selenium-modulos.bat`: el navegador se abre y recorre la app solo |
+| JMeter | `08-jmeter.bat` y botón Start. Al cerrar JMeter responda **No** a guardar |
+| ZAP | `09-zap-pasivo.bat ver`: la ventana de ZAP queda abierta con *Sitios* y *Alertas* |
+| Jest | Abrir `apps/api/coverage/lcov-report/index.html` |
+
 ## 3. Cambiar los datos de prueba
 
 Todos los valores están en **`datos-prueba.bat`**, en cuatro bloques señalados:
