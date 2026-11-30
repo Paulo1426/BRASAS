@@ -1,9 +1,13 @@
 import { create } from "zustand";
 import { authService } from "../services/authService";
 
+// DEF-18: la sesión guardada se lee al crear el store, antes del primer render; si se leía después
+// (checkAuth en un useEffect), las rutas protegidas mandaban a /login y al recargar se perdía la ruta.
+const sesionGuardada = authService.getCurrentUser();
+
 export const useAuthStore = create((set) => ({
-  user: null,
-  isAuthenticated: false,
+  user: sesionGuardada ? { ...sesionGuardada, rol: (sesionGuardada.rol || "").toUpperCase() } : null,
+  isAuthenticated: !!sesionGuardada,
   isLoading: false,
   error: null,
 
