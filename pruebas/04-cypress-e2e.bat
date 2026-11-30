@@ -8,9 +8,9 @@ cd /d "%ROOT%\apps\web"
 echo.
 echo ===== PASO 1: Interfaz web (API simulada) =====
 pause
-call npm run test:int:web
+call npm run test:int:web -- --headed
 echo.
 echo ===== PASO 2: Sistema completo (API real) =====
 pause
-call npm run test:sis:web
+call npm run test:sis:web -- --headed
 pause

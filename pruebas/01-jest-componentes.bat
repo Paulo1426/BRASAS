@@ -13,4 +13,5 @@ echo ===== PASO 2: Cobertura =====
 pause
 call npm run test:cov
 echo Informe HTML de cobertura: apps\api\coverage\lcov-report\index.html
+start "" "%ROOT%\apps\api\coverage\lcov-report\index.html"
 pause
