@@ -26,8 +26,11 @@ class HistorialRepository {
     if (usuario_id)  { conditions.push(`h.usuario_id = $${idx++}`);  values.push(usuario_id); }
     if (accion)      { conditions.push(`h.accion = $${idx++}`);      values.push(accion); }
     if (entidad)     { conditions.push(`h.entidad = $${idx++}`);     values.push(entidad); }
-    if (fecha_inicio){ conditions.push(`h.created_at >= $${idx++}`); values.push(fecha_inicio); }
-    if (fecha_fin)   { conditions.push(`h.created_at <= $${idx++}`); values.push(fecha_fin); }
+    // DEF-11: una fecha sin hora (<input type="date">) abarca el día completo en hora de Colombia.
+    const SOLO_DIA = /^\d{4}-\d{2}-\d{2}$/;
+    const columna = (v) => (SOLO_DIA.test(v) ? "(h.created_at AT TIME ZONE 'America/Bogota')::date" : 'h.created_at');
+    if (fecha_inicio){ conditions.push(`${columna(fecha_inicio)} >= $${idx++}`); values.push(fecha_inicio); }
+    if (fecha_fin)   { conditions.push(`${columna(fecha_fin)} <= $${idx++}`);    values.push(fecha_fin); }
     if (entidades_whitelist?.length) {
       const ph = entidades_whitelist.map(() => `$${idx++}`).join(', ');
       conditions.push(`h.entidad IN (${ph})`);
@@ -37,8 +40,7 @@ class HistorialRepository {
     const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
     const base  = `FROM historial h LEFT JOIN usuarios u ON h.usuario_id = u.id ${where}`;
 
-    const countResult = await db.query(`SELECT COUNT(*) AS total ${base}`, values);
-    const total = parseInt(countResult.rows[0].total);
+    const countQ = db.query(`SELECT COUNT(*) AS total ${base}`, [...values]); // DEF-26: va a la vez que los datos
 
     const offset = (parseInt(page) - 1) * parseInt(limit);
     const dataSql = `
@@ -48,8 +50,8 @@ class HistorialRepository {
       LIMIT $${idx++} OFFSET $${idx++}
     `;
     values.push(parseInt(limit), offset);
-    const dataResult = await db.query(dataSql, values);
-    return { data: dataResult.rows, total };
+    const [countResult, dataResult] = await Promise.all([countQ, db.query(dataSql, values)]);
+    return { data: dataResult.rows, total: Number.parseInt(countResult.rows[0].total, 10) };
   }
 
   _toUuidOrNull(value) {

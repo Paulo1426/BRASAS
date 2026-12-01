@@ -11,10 +11,13 @@ const pool = new Pool({
     rejectUnauthorized: false // Obligatorio para Supabase
   },
   // Configuración de optimización para Brasas-OS
-  max: 3,                    // Supabase free tier: máximo 15 conexiones totales
+  max: 10,                   // pooler de transacciones de Supabase (6543): 15 conexiones en el plan gratuito
   idleTimeoutMillis: 10000,
   connectionTimeoutMillis: 15000,
 });
+
+// DEF-12: sin este manejador, un corte de una conexión inactiva terminaba el proceso.
+pool.on('error', (err) => console.error('[pg] conexión perdida:', err.message));
 
 // Verificar conexión al iniciar con reintentos automáticos
 const verificarConexion = (intento = 1) => {

@@ -14,8 +14,10 @@ const auditMiddleware = (req, res, next) => {
 
   res.on('finish', () => {
     if (res.statusCode < 200 || res.statusCode >= 300) return;
+    if (res.locals?.auditado) return; // DEF-14: el servicio o el controlador ya lo registró
     try {
-      const parts      = req.path.replace(/^\/api\/v\d+\//, '').split('/').filter(Boolean);
+      // DEF-13: req.path es relativo al router; originalUrl conserva el módulo.
+      const parts      = (req.originalUrl || req.path).split('?')[0].replace(/^\/api\/v\d+\//, '').split('/').filter(Boolean);
       const entidad    = parts[0] || null;
       const entidad_id = parts[1] || null;
       if (entidad === 'historial' || entidad === 'auth') return;

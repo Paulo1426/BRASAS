@@ -47,6 +47,7 @@ const createProducto = async (req, res) => {
       tipo_accion: TIPOS_ACCION.CREAR, entidad: ENTIDADES.PRODUCTOS,
       entidad_id: producto.id, descripcion: `Producto creado: "${nombre}"`
     }).catch(() => {});
+    res.locals.auditado = true;
     res.status(201).json(producto);
   } catch (error) {
     console.error('Error creating producto:', error);
@@ -68,6 +69,7 @@ const updateProducto = async (req, res) => {
       tipo_accion: TIPOS_ACCION.EDITAR, entidad: ENTIDADES.PRODUCTOS,
       entidad_id: id, descripcion: `Producto editado: "${nombre || producto.nombre}"`
     }).catch(() => {});
+    res.locals.auditado = true;
     res.status(200).json(producto);
   } catch (error) {
     console.error('Error updating producto:', error);
@@ -85,6 +87,7 @@ const deleteProducto = async (req, res) => {
       tipo_accion: TIPOS_ACCION.ELIMINAR, entidad: ENTIDADES.PRODUCTOS,
       entidad_id: id, descripcion: `Producto eliminado [${id}]`
     }).catch(() => {});
+    res.locals.auditado = true;
     res.status(200).json({ message: 'Producto eliminado correctamente' });
   } catch (error) {
     console.error('Error deleting producto:', error);
