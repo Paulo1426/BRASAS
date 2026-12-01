@@ -1,9 +1,15 @@
 import { create } from "zustand";
 import { authService } from "../services/authService";
 
+const sesionGuardada = () => {
+  const user = authService.getCurrentUser();
+  return user ? { ...user, rol: (user.rol || "").toUpperCase() } : null;
+};
+
 export const useAuthStore = create((set) => ({
-  user: null,
-  isAuthenticated: false,
+  // DEF-18: con el estado inicial vacío, una recarga redirigía antes de restaurar la sesión.
+  user: sesionGuardada(),
+  isAuthenticated: !!sesionGuardada(),
   isLoading: false,
   error: null,
 

@@ -18,7 +18,12 @@ api.interceptors.request.use((config) => {
 
 // Si el servidor responde 401, limpiar sesión y redirigir al login
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    // DEF-09: guarda el token renovado para que la sesión solo venza por inactividad.
+    const nuevo = response.headers?.["x-token"];
+    if (nuevo && localStorage.getItem("brasas_token")) localStorage.setItem("brasas_token", nuevo);
+    return response;
+  },
   (error) => {
     // El 401 del propio login es "credenciales inválidas": recargar borraría el mensaje de error.
     if (error.response?.status === 401 && !error.config?.url?.includes("/auth/login")) {

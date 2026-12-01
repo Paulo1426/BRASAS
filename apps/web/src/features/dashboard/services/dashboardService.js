@@ -100,9 +100,11 @@ export const fetchActionHistory = async () => {
     return (data || []).slice(0, 10).map((p) => ({
       id: p.id,
       tipo_accion: p.estado,
+      tipo: p.estado === "cancelado" ? "cancel" : "pedido",
+      accion: `Pedido #${p.id?.slice(0, 8)} - ${p.estado}`,
       entidad: "pedido",
       descripcion: `Pedido #${p.id?.slice(0, 8)} - ${p.estado}`,
-      fecha: p.fecha,
+      fecha: p.fecha || p.created_at,
       usuario: p.empleado_nombre,
     }));
   } catch {

@@ -20,8 +20,8 @@ const useDashboardStore = create((set, get) => ({
     financial:  true,
     stats:      true,
     inventory:  true,
-    history:    true,
-    products:   true,
+    actionHistory: true,
+    topProducts:   true,
   },
   error: null,
 
@@ -38,7 +38,7 @@ const useDashboardStore = create((set, get) => ({
 
     // Reset loading
     set({
-      loading: { financial: true, stats: true, inventory: true, history: true, products: true },
+      loading: { financial: true, stats: true, inventory: true, actionHistory: true, topProducts: true },
       error: null,
     });
 
