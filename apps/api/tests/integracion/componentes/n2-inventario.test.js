@@ -16,11 +16,13 @@ const INSUMO_ID = '33333333-3333-4333-8333-333333333333';
 /** Insumo con stock 10 kg y mínimo 3 kg; el UPDATE aplica el signo igual que la BD. */
 function prepararInsumo({ stock = '10.000', minimo = '3.000', existe = true } = {}) {
   db.__reset();
-  db.__cuando(/SELECT stock_actual, stock_minimo FROM insumos/, () => ({ rows: existe ? [{ stock_actual: stock, stock_minimo: minimo }] : [] }));
-  db.__cuando(/INSERT INTO stock_movimientos/, (p) => ({ rows: [{ id: 'mov-1', insumo_id: p[0], usuario_id: p[1], tipo: p[2], cantidad: p[3] }] }));
-  db.__cuando(/UPDATE insumos SET stock_actual/, ([cantidad, signo]) => ({
-    rows: [{ stock_actual: String(parseFloat(stock) + cantidad * signo), stock_minimo: minimo }],
-  }));
+  let actual = parseFloat(stock);
+  db.__cuando(/SELECT stock_actual, stock_minimo FROM insumos/, () => ({ rows: existe ? [{ stock_actual: String(actual), stock_minimo: minimo }] : [] }));
+  // Como trg_aplicar_movimiento en la base: al insertar el movimiento, el trigger ajusta el stock.
+  db.__cuando(/INSERT INTO stock_movimientos/, (p) => {
+    actual += p[2] === 'entrada' ? Number(p[3]) : -Number(p[3]);
+    return { rows: [{ id: 'mov-1', insumo_id: p[0], usuario_id: p[1], tipo: p[2], cantidad: p[3] }] };
+  });
   db.__cuando(/INSERT INTO insumos/, (p) => ({ rows: [{ id: 'ins-nuevo', local_id: p[0], nombre: p[1], tipo: p[2], stock_actual: p[4], stock_minimo: p[5] }] }));
 }
 

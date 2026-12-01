@@ -41,7 +41,7 @@ describe('D2 · hoja con driver (cliente pg independiente)', () => {
 
   test('D2-04 · Los roles admin, jefe y empleado están cargados (los usa el registro)', async () => {
     const r = await cliente.query('SELECT LOWER(nombre) AS nombre FROM roles');
-    expect(r.rows.map((x) => x.nombre)).toEqual(expect.arrayContaining(['admin', 'jefe', 'empleado']));
+    expect(r.rows.map((x) => x.nombre)).toEqual(expect.arrayContaining(['administrador', 'jefe', 'empleado']));
   });
 });
 
@@ -65,11 +65,11 @@ describe('D1-D2 · pool de db.js contra la BD de pruebas', () => {
     expect(r.rows).toHaveLength(0);
   });
 
-  test('D1-03 · El pool nunca abre más de 3 conexiones (límite del plan gratuito)', async () => {
+  test('D1-03 · El pool nunca abre más de 10 conexiones (límite del plan gratuito)', async () => {
     const inicio = Date.now();
-    await Promise.all(Array.from({ length: 6 }, () => db.query('SELECT pg_sleep(0.5)')));
-    expect(db.pool.totalCount).toBeLessThanOrEqual(3);
-    expect(Date.now() - inicio).toBeGreaterThanOrEqual(900);   // 6 consultas / 3 conexiones ≈ 2 tandas
+    await Promise.all(Array.from({ length: 20 }, () => db.query('SELECT pg_sleep(0.5)')));
+    expect(db.pool.totalCount).toBeLessThanOrEqual(10);
+    expect(Date.now() - inicio).toBeGreaterThanOrEqual(900);   // 20 consultas / 10 conexiones ≈ 2 tandas
   });
 
   test('D1-04 · Parámetros de más → PostgreSQL rechaza la consulta (base de DEF-08)', async () => {

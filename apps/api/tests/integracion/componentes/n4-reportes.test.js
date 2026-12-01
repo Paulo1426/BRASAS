@@ -17,10 +17,9 @@ const inicioMesActual = () => { const h = new Date(); return new Date(h.getFullY
 function prepararMetricas({ actual, anterior = actual, pedidos = '4' }) {
   db.__reset();
   const periodo = (inicio) => (inicio.getTime() === inicioMesActual() ? actual : anterior);
-  db.__cuando(/AS ingresos\s+FROM pedidos/, ([inicio]) => ({ rows: [{ ingresos: periodo(inicio).ingresos }] }));
-  db.__cuando(/AS costo_produccion/, ([inicio]) => ({ rows: [{ costo_produccion: periodo(inicio).produccion }] }));
-  db.__cuando(/AS costo_inventario/, ([inicio]) => ({ rows: [{ costo_inventario: periodo(inicio).inventario }] }));
-  db.__cuando(/COUNT\(\*\) AS cantidad/, () => ({ rows: [{ cantidad: pedidos }] }));
+  const columnas = (n, v) => ({ [`ingresos_${n}`]: v.ingresos, [`pedidos_${n}`]: pedidos, [`costo_produccion_${n}`]: v.produccion, [`costo_inventario_${n}`]: v.inventario });
+  // una sola consulta: parámetros [local, inicio, fin, inicio anterior, fin anterior]
+  db.__cuando(/AS ingresos_actual/, ([, inicio, , inicioAnterior]) => ({ rows: [{ ...columnas('actual', periodo(inicio)), ...columnas('anterior', periodo(inicioAnterior)) }] }));
 }
 
 /** Ventas por mes del año en curso para las proyecciones. */
