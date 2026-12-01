@@ -2,6 +2,10 @@ const db = require('../../shared/database/db');
 const historialService = require('../historial/historial.service');
 const { TIPOS_ACCION, ENTIDADES } = require('../../shared/constants/audit');
 
+// DEF-19: la API usa «preparando»; el enum pedido_estado_enum de la base lo llama «en_proceso».
+const aBD  = (estado) => (estado === 'preparando' ? 'en_proceso' : estado);
+const deBD = (fila) => (fila && fila.estado === 'en_proceso' ? { ...fila, estado: 'preparando' } : fila);
+
 class PedidosService {
 
   async createPedido(empleado_id, local_id, items, usuario_id) {
@@ -65,7 +69,7 @@ class PedidosService {
       params
     );
     if (!r.rows[0]) return null;
-    const pedido = r.rows[0];
+    const pedido = deBD(r.rows[0]);
     const items = await db.query(
       `SELECT pi.*, pr.nombre AS producto_nombre
        FROM pedido_items pi JOIN productos pr ON pi.producto_id = pr.id
@@ -84,7 +88,7 @@ class PedidosService {
        ORDER BY p.created_at DESC`,
       [empleado_id, local_id]
     );
-    return r.rows;
+    return r.rows.map(deBD);
   }
 
   async getAllPedidos(local_id) {
@@ -95,7 +99,7 @@ class PedidosService {
        ORDER BY p.created_at DESC`,
       [local_id]
     );
-    return r.rows;
+    return r.rows.map(deBD);
   }
 
   async getAllWithFilters(filtros = {}) {
@@ -103,20 +107,20 @@ class PedidosService {
                FROM pedidos p LEFT JOIN usuarios u ON p.empleado_id = u.id
                WHERE p.local_id IS NOT DISTINCT FROM $1`;
     const values = [filtros.local_id]; let i = 2;
-    if (filtros.estado)       { sql += ` AND p.estado = $${i++}`;       values.push(filtros.estado); }
+    if (filtros.estado)       { sql += ` AND p.estado = $${i++}`;       values.push(aBD(filtros.estado)); }
     if (filtros.empleado_id)  { sql += ` AND p.empleado_id = $${i++}`;  values.push(filtros.empleado_id); }
     if (filtros.fecha_inicio) { sql += ` AND p.created_at >= $${i++}`;  values.push(filtros.fecha_inicio); }
     if (filtros.fecha_fin)    { sql += ` AND p.created_at <= $${i++}`;  values.push(filtros.fecha_fin); }
     sql += ` ORDER BY p.created_at DESC`;
-    return (await db.query(sql, values)).rows;
+    return (await db.query(sql, values)).rows.map(deBD);
   }
 
   async updateEstado(id, estado, local_id) {
-    return (await db.query(
+    return deBD((await db.query(
       `UPDATE pedidos SET estado = $1, updated_at = NOW()
        WHERE id = $2 AND local_id = $3 RETURNING *`,
-      [estado, id, local_id]
-    )).rows[0];
+      [aBD(estado), id, local_id]
+    )).rows[0]);
   }
 
   async updatePedido(id, local_id, items) {
@@ -142,7 +146,7 @@ class PedidosService {
         await client.query(
           `INSERT INTO pedido_items (pedido_id, producto_id, cantidad, precio_unitario)
            VALUES ($1, $2, $3, $4)`,
-          [id, item.producto_id, item.cantidad, precio, precio * item.cantidad]
+          [id, item.producto_id, item.cantidad, precio]
         );
       }
       await client.query('COMMIT');

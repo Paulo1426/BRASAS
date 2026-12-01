@@ -17,6 +17,7 @@ const createPedido = async (req, res) => {
 
   try {
     const pedido = await pedidosService.createPedido(empleado_id, req.user.local_id, items, req.user.id);
+    res.locals.auditado = true;
     res.status(201).json(pedido);
   } catch (error) {
     if (error.message && error.message.includes('no encontrado')) {
@@ -65,6 +66,20 @@ const getPedidoById = async (req, res) => {
   }
 };
 
+// DEF-07: el monto lo decide el servidor a partir del total del pedido, no el cliente.
+const validarPago = (pago, total) => {
+  const metodo = pago?.metodo;
+  if (!metodo) return { pago: {} };
+  if (metodo === 'efectivo' || metodo === 'transferencia') return { pago: { metodo, [metodo]: total } };
+  if (metodo !== 'ambos') return { error: 'Método de pago inválido. Valores permitidos: efectivo, transferencia, ambos' };
+  const efectivo = Number(pago.efectivo);
+  const transferencia = Number(pago.transferencia);
+  if (!(efectivo >= 0 && transferencia >= 0) || !(Math.abs(total - efectivo - transferencia) < 1)) {
+    return { error: 'Los montos del pago deben sumar el total del pedido' };
+  }
+  return { pago: { metodo, efectivo, transferencia } };
+};
+
 const updateEstado = async (req, res) => {
   const { id } = req.params;
   const { estado } = req.body;
@@ -104,7 +119,10 @@ const updateEstado = async (req, res) => {
     let pedidoActualizado;
 
     if (estado === 'completado') {
-      pedidoActualizado = await pedidosService.completarPedido(id, req.user.id, req.user.local_id, req.body.pago || {});
+      const { pago, error } = validarPago(req.body.pago, Number(pedido.total));
+      if (error) return res.status(400).json({ message: error });
+      pedidoActualizado = await pedidosService.completarPedido(id, req.user.id, req.user.local_id, pago);
+      res.locals.auditado = true;
     } else {
       pedidoActualizado = await pedidosService.updateEstado(id, estado, req.user.local_id);
     }
@@ -196,6 +214,7 @@ const cancelPedido = async (req, res) => {
 
     const resultado = await pedidosService.cancelPedido(id, req.user.id, req.user.local_id);
     if (!resultado) return res.status(404).json({ message: 'Pedido no encontrado' });
+    res.locals.auditado = true;
     res.status(200).json({ message: 'Pedido cancelado correctamente' });
   } catch (error) {
     console.error('Error canceling pedido:', error);

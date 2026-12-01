@@ -26,40 +26,37 @@ function getRangos(periodo) {
   return { inicio, fin, inicioAnterior, finAnterior };
 }
 
-async function calcularMetricas(inicio, fin, local_id) {
-  const ingresosResult = await db.query(
-    `SELECT COALESCE(SUM(total), 0) AS ingresos
-     FROM pedidos
-     WHERE estado::text = 'completado' AND local_id = $3 AND created_at BETWEEN $1 AND $2`,
-    [inicio, fin, local_id]
+// Una sola consulta para el período actual y el anterior: con un pool de 3 conexiones,
+// siete consultas por petición hacían cola a todo lo demás.
+async function consultarPeriodos(rangos, local_id) {
+  const columnas = (n, ini, fin) => `
+    (SELECT COALESCE(SUM(total), 0) FROM pedidos
+      WHERE estado::text = 'completado' AND local_id = $1 AND created_at BETWEEN ${ini} AND ${fin}) AS ingresos_${n},
+    (SELECT COUNT(*) FROM pedidos
+      WHERE estado::text = 'completado' AND local_id = $1 AND created_at BETWEEN ${ini} AND ${fin}) AS pedidos_${n},
+    (SELECT COALESCE(SUM(pi.cantidad * p.costo_produccion), 0)
+       FROM pedido_items pi
+       JOIN productos p ON pi.producto_id = p.id
+       JOIN pedidos ped ON pi.pedido_id = ped.id
+      WHERE ped.estado::text = 'completado' AND ped.local_id = $1 AND ped.created_at BETWEEN ${ini} AND ${fin}
+        AND p.costo_produccion IS NOT NULL) AS costo_produccion_${n},
+    (SELECT COALESCE(SUM(sm.cantidad * sm.costo_unitario), 0)
+       FROM stock_movimientos sm
+       JOIN insumos i ON sm.insumo_id = i.id
+      WHERE sm.tipo = 'entrada' AND i.local_id = $1 AND sm.created_at BETWEEN ${ini} AND ${fin}
+        AND sm.costo_unitario IS NOT NULL) AS costo_inventario_${n}`;
+  const { inicio, fin, inicioAnterior, finAnterior } = rangos;
+  const r = await db.query(
+    `SELECT ${columnas('actual', '$2', '$3')}, ${columnas('anterior', '$4', '$5')}`,
+    [local_id, inicio, fin, inicioAnterior, finAnterior]
   );
+  return r.rows[0];
+}
 
-  const costoProduccionResult = await db.query(
-    `SELECT COALESCE(SUM(pi.cantidad * p.costo_produccion), 0) AS costo_produccion
-     FROM pedido_items pi
-     JOIN productos p   ON pi.producto_id = p.id
-     JOIN pedidos ped   ON pi.pedido_id   = ped.id
-     WHERE ped.estado::text = 'completado'
-       AND ped.local_id = $3
-       AND ped.created_at BETWEEN $1 AND $2
-       AND p.costo_produccion IS NOT NULL`,
-    [inicio, fin, local_id]
-  );
-
-  const costoInventarioResult = await db.query(
-    `SELECT COALESCE(SUM(sm.cantidad * sm.costo_unitario), 0) AS costo_inventario
-     FROM stock_movimientos sm
-     JOIN insumos i ON sm.insumo_id = i.id
-     WHERE sm.tipo = 'entrada'
-       AND i.local_id = $3
-       AND sm.created_at BETWEEN $1 AND $2
-       AND sm.costo_unitario IS NOT NULL`,
-    [inicio, fin, local_id]
-  );
-
-  const ingresos        = parseFloat(ingresosResult.rows[0].ingresos);
-  const costoProduccion = parseFloat(costoProduccionResult.rows[0].costo_produccion);
-  const costoInventario = parseFloat(costoInventarioResult.rows[0].costo_inventario);
+function metricas(fila, periodo) {
+  const ingresos        = parseFloat(fila[`ingresos_${periodo}`]);
+  const costoProduccion = parseFloat(fila[`costo_produccion_${periodo}`]);
+  const costoInventario = parseFloat(fila[`costo_inventario_${periodo}`]);
   const costoTotal      = costoProduccion + costoInventario;
   const utilidad        = ingresos - costoTotal;
   const margen          = ingresos > 0 ? parseFloat(((utilidad / ingresos) * 100).toFixed(2)) : 0;
@@ -68,21 +65,24 @@ async function calcularMetricas(inicio, fin, local_id) {
 }
 
 class ReportesService {
-  async getResumen(periodo = 'mensual', local_id) {
+  enCurso = new Map();
+
+  // DEF-26: si llegan peticiones iguales mientras se calcula el resumen, comparten ese cálculo (no hay caché).
+  getResumen(periodo = 'mensual', local_id) {
+    const clave = `${local_id}|${periodo}`;
+    if (!this.enCurso.has(clave)) {
+      this.enCurso.set(clave, this.calcularResumen(periodo, local_id).finally(() => this.enCurso.delete(clave)));
+    }
+    return this.enCurso.get(clave);
+  }
+
+  async calcularResumen(periodo, local_id) {
     const { inicio, fin, inicioAnterior, finAnterior } = getRangos(periodo);
 
-    const [actual, anterior] = await Promise.all([
-      calcularMetricas(inicio, fin, local_id),
-      calcularMetricas(inicioAnterior, finAnterior, local_id)
-    ]);
-
-    // Pedidos completados en el período
-    const pedidosResult = await db.query(
-      `SELECT COUNT(*) AS cantidad FROM pedidos
-       WHERE estado::text = 'completado' AND local_id = $1 AND created_at BETWEEN $2 AND $3`,
-      [local_id, inicio, fin]
-    );
-    const cantidad_pedidos = parseInt(pedidosResult.rows[0].cantidad) || 0;
+    const fila = await consultarPeriodos({ inicio, fin, inicioAnterior, finAnterior }, local_id);
+    const actual = metricas(fila, 'actual');
+    const anterior = metricas(fila, 'anterior');
+    const cantidad_pedidos = parseInt(fila.pedidos_actual) || 0;
     const ticket_promedio  = cantidad_pedidos > 0
       ? parseFloat((actual.ingresos / cantidad_pedidos).toFixed(0))
       : 0;
@@ -171,6 +171,9 @@ class ReportesService {
     for (let m = 1; m <= 12; m++) {
       if (ingresosMap[m] !== undefined) {
         meses.push({ mes: m, nombre: NOMBRES[m - 1], ingresos: ingresosMap[m], costos: costosMap[m] || 0, tipo: 'real' });
+      } else if (mesesConDatos.length && m < mesesConDatos[0].mes) {
+        // DEF-15: antes del primer mes con ventas no hay nada que proyectar
+        meses.push({ mes: m, nombre: NOMBRES[m - 1], ingresos: 0, costos: 0, tipo: 'real' });
       } else {
         const distancia    = m - ultimoMesReal;
         const ingresosProy = baseIngresos * Math.pow(1 + tasaCrecimiento, distancia);
@@ -203,7 +206,7 @@ class ReportesService {
       `SELECT
          COUNT(*)                                                     AS total_pedidos,
          COUNT(CASE WHEN estado::text = 'completado' THEN 1 END)    AS completados,
-         COUNT(CASE WHEN estado::text = 'preparando' THEN 1 END)    AS en_proceso,
+         COUNT(CASE WHEN estado::text = 'en_proceso' THEN 1 END)    AS en_proceso,
          COUNT(CASE WHEN estado::text = 'pendiente'  THEN 1 END)    AS pendientes
        FROM pedidos
        WHERE empleado_id = $1 AND local_id = $2 AND created_at >= $3`,

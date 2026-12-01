@@ -103,6 +103,9 @@ const createEntrada = async (req, res) => {
   if (!insumo_id || !cantidad) {
     return res.status(400).json({ message: 'insumo_id y cantidad son requeridos' });
   }
+  if (!(Number(cantidad) > 0)) {
+    return res.status(400).json({ message: 'cantidad debe ser un número mayor que 0' });
+  }
   try {
     const resultado = await inventarioService.createMovimiento({
       insumo_id,
@@ -127,6 +130,9 @@ const createSalida = async (req, res) => {
   const { insumo_id, cantidad, motivo } = req.body;
   if (!insumo_id || !cantidad) {
     return res.status(400).json({ message: 'insumo_id y cantidad son requeridos' });
+  }
+  if (!(Number(cantidad) > 0)) {
+    return res.status(400).json({ message: 'cantidad debe ser un número mayor que 0' });
   }
   try {
     const resultado = await inventarioService.createMovimiento({

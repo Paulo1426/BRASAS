@@ -133,11 +133,10 @@ class InventarioService {
         [data.insumo_id, data.usuario_id, data.tipo, data.cantidad, data.costo_unitario || null, data.motivo || null]
       );
 
-      const signo = data.tipo === 'entrada' ? 1 : -1;
+      // DEF-16: el trigger trg_aplicar_movimiento ya ajustó el stock al insertar el movimiento.
       const stockResult = await client.query(
-        `UPDATE insumos SET stock_actual = stock_actual + ($1 * $2) WHERE id = $3
-         RETURNING stock_actual, stock_minimo`,
-        [data.cantidad, signo, data.insumo_id]
+        'SELECT stock_actual, stock_minimo FROM insumos WHERE id = $1',
+        [data.insumo_id]
       );
 
       await client.query('COMMIT');
