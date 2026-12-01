@@ -16,6 +16,7 @@ const corsOptions = {
       ? "https://tudominio.com"
       : "http://localhost:5173",
   credentials: true,
+  exposedHeaders: ["X-Token"],
 };
 app.use(cors(corsOptions));
 app.use(auditMiddleware);
@@ -43,5 +44,8 @@ app.use("/api/v1/inventario", require("./features/inventario/inventario.routes")
 app.use("/api/v1/pedidos",    require("./features/pedidos/pedidos.routes"));
 app.use("/api/v1/reportes",   require("./features/reportes/reportes.routes"));
 app.use("/api/v1/historial",  require("./features/historial/historial.routes"));
+
+// DEF-20: el 404 por defecto de Express sustituye la CSP de helmet por una sin directivas de respaldo
+app.use((req, res) => res.status(404).json({ message: "Ruta no encontrada" }));
 
 module.exports = app;

@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const authController = require('./controller');
 const { verifyToken } = require('../../shared/middlewares/auth.middleware');
+const { limitarLogin } = require('../../shared/middlewares/limite-login.middleware');
 
 /**
  * @swagger
@@ -89,7 +90,7 @@ router.post('/register', authController.register);
  *       401:
  *         description: Email o contraseña incorrectos
  */
-router.post('/login', authController.login);
+router.post('/login', limitarLogin, authController.login);
 
 /**
  * @swagger
