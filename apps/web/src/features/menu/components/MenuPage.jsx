@@ -94,20 +94,20 @@ export const MenuPage = ({ readOnly = false }) => {
               <FaUtensils className="text-xl text-orange-400" />
             </div>
             <div>
-              <h1 className="text-2xl md:text-3xl font-heading font-bold text-[#2a1810]">Menú</h1>
-              <p className="text-sm text-white/40 font-body">Carta del local con precios y márgenes</p>
+              <h1 className="font-display text-4xl md:text-5xl text-[#2a1810]">Menú</h1>
+              <p className="text-sm text-white/78 font-body">Carta del local con precios y márgenes</p>
             </div>
           </div>
           {!readOnly && (
             <div className="flex gap-2">
               <button onClick={handleRecalcular} disabled={recalculando}
                 title="Recalcular costos de producción desde los insumos"
-                className="flex items-center gap-2 px-4 py-2.5 bg-white/[0.04] border border-white/[0.08] text-white/60 rounded-xl font-medium text-sm hover:bg-white/[0.08] hover:text-white/80 transition-all font-body disabled:opacity-40">
+                className="flex items-center gap-2 px-4 py-2.5 bg-white/[0.04] border border-white/[0.08] text-white/88 rounded-xl font-medium text-sm hover:bg-white/[0.08] hover:text-white/95 transition-all font-body disabled:opacity-40">
                 <FaSync className={`text-xs ${recalculando ? "animate-spin" : ""}`} />
                 {recalculando ? "Calculando..." : "Recalcular costos"}
               </button>
               <button onClick={() => setShowCategorias(true)}
-                className="flex items-center gap-2 px-4 py-2.5 bg-white/[0.04] border border-white/[0.08] text-white/60 rounded-xl font-medium text-sm hover:bg-white/[0.08] hover:text-white/80 transition-all font-body">
+                className="flex items-center gap-2 px-4 py-2.5 bg-white/[0.04] border border-white/[0.08] text-white/88 rounded-xl font-medium text-sm hover:bg-white/[0.08] hover:text-white/95 transition-all font-body">
                 <FaTag className="text-xs" /> Categorías
               </button>
               <button onClick={openCreate}
@@ -136,11 +136,11 @@ export const MenuPage = ({ readOnly = false }) => {
           </div>
         ) : filtered.length === 0 ? (
           <div className="glass rounded-2xl p-16 text-center animate-fade-in-up opacity-0 stagger-2">
-            <FaUtensils className="text-5xl text-white/10 mx-auto mb-4" />
-            <p className="text-white/40 font-body text-lg">
+            <FaUtensils className="text-5xl text-white/40 mx-auto mb-4" />
+            <p className="text-white/78 font-body text-lg">
               {search || categoria ? "No se encontraron productos" : "El menú está vacío"}
             </p>
-            <p className="text-white/20 text-sm font-body mt-1">Agregá tu primer producto para empezar</p>
+            <p className="text-white/60 text-sm font-body mt-1">Agregá tu primer producto para empezar</p>
           </div>
         ) : (
           <>
@@ -153,19 +153,19 @@ export const MenuPage = ({ readOnly = false }) => {
       {!readOnly && deleteId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setDeleteId(null)} />
-          <div className="relative bg-[#dccfb1] border border-white/[0.08] rounded-2xl w-full max-w-sm shadow-2xl shadow-black/60 p-6 space-y-5">
+          <div className="glass denso rounded-2xl w-full max-w-sm shadow-2xl shadow-black/60 p-6 space-y-5">
             <div className="flex items-center gap-4">
               <div className="w-11 h-11 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0">
                 <FaTrash className="text-red-400 text-sm" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-[#2a1810]" style={{ fontFamily: "Georgia, serif" }}>Eliminar producto</h3>
-                <p className="text-sm text-white/40 mt-0.5">Esta acción no se puede deshacer.</p>
+                <h3 className="text-base font-bold text-[#2a1810]">Eliminar producto</h3>
+                <p className="text-sm text-white/78 mt-0.5">Esta acción no se puede deshacer.</p>
               </div>
             </div>
             <div className="flex gap-3">
               <button onClick={() => setDeleteId(null)}
-                className="flex-1 py-2.5 rounded-xl text-sm text-white/40 hover:text-white/70 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] transition-all">
+                className="flex-1 py-2.5 rounded-xl text-sm text-white/78 hover:text-white/92 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] transition-all">
                 Cancelar
               </button>
               <button onClick={confirmDelete}
@@ -187,7 +187,7 @@ export const MenuPage = ({ readOnly = false }) => {
             onCategoriaEliminada={(id) => { setCategorias(prev => prev.filter(c => c.id !== id)); if (categoria === id) setCategoria(""); }}
           />
           <MenuFormModal isOpen={showModal} editing={editing} isLoading={isLoading}
-            allInsumos={allInsumos} categorias={categorias} onSubmit={handleSubmit} onClose={() => setShowModal(false)} />
+            allInsumos={allInsumos} categorias={categorias} existentes={items.map((i) => i.nombre)} onSubmit={handleSubmit} onClose={() => setShowModal(false)} />
         </>
       )}
     </div>

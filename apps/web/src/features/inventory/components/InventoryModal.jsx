@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import { FaTimes, FaBox } from "react-icons/fa";
 
+import { AvisoNombre } from "../../../lib/AvisoNombre";
+import { limpiarNombre, revisarNombre } from "../../../lib/nombres";
+
 const TIPOS = [
   { value: "insumo",      label: "Insumo general" },
   { value: "ingrediente", label: "Ingrediente"    },
@@ -17,19 +20,19 @@ const initial = {
 };
 
 /* ── Shared styles ── */
-const inputCls = "w-full bg-white/[0.04] border border-white/[0.07] rounded-xl px-4 py-2.5 text-sm text-[#2a1810] placeholder:text-white/20 outline-none focus:border-orange-500/40 focus:ring-1 focus:ring-orange-500/20 transition-all";
+const inputCls = "w-full bg-white/[0.04] border border-white/[0.07] rounded-xl px-4 py-2.5 text-sm text-[#2a1810] placeholder:text-white/60 outline-none focus:border-orange-500/40 focus:ring-1 focus:ring-orange-500/20 transition-all";
 const selectCls = `${inputCls} appearance-none cursor-pointer`;
 
 const Field = ({ label, required, children }) => (
   <div className="space-y-1.5">
-    <label className="text-xs font-medium tracking-wider uppercase text-white/35">
+    <label className="text-xs font-medium tracking-wider uppercase text-white/72">
       {label}{required && <span className="text-orange-400 ml-1">*</span>}
     </label>
     {children}
   </div>
 );
 
-const InventoryModal = ({ isOpen, onClose, onAdd, onEdit, editing }) => {
+const InventoryModal = ({ isOpen, onClose, onAdd, onEdit, editing, existentes = [] }) => {
   const [form, setForm]      = useState(initial);
   const [submitting, setSub] = useState(false);
   const [error, setError]    = useState("");
@@ -60,14 +63,17 @@ const InventoryModal = ({ isOpen, onClose, onAdd, onEdit, editing }) => {
 
   const set = (k, v) => setForm(p => ({ ...p, [k]: v }));
 
+  const revision = revisarNombre(form.nombre, existentes, editing?.nombre);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     if (!form.nombre.trim()) return setError("El nombre es requerido");
+    if (revision.duplicado) return setError(`Ya existe "${revision.duplicado}"`);
     setSub(true);
     try {
       const payload = {
-        nombre:              form.nombre.trim(),
+        nombre:              limpiarNombre(form.nombre),
         tipo:                form.tipo,
         unidad_medida:       form.unidad_medida,
         stock_actual:        Number(form.stock_actual)        || 0,
@@ -92,7 +98,7 @@ const InventoryModal = ({ isOpen, onClose, onAdd, onEdit, editing }) => {
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative bg-[#dccfb1] border border-white/[0.08] rounded-2xl w-full max-w-md shadow-2xl shadow-black/60 animate-fade-in-up">
+      <div className="glass denso rounded-2xl w-full max-w-md shadow-2xl shadow-black/60 animate-fade-in-up">
 
         {/* Header */}
         <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-white/[0.06]">
@@ -101,16 +107,16 @@ const InventoryModal = ({ isOpen, onClose, onAdd, onEdit, editing }) => {
               <FaBox className="text-emerald-400 text-sm" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#2a1810]" style={{ fontFamily: "Georgia, serif" }}>
+              <h2 className="text-base font-bold text-[#2a1810]">
                 {editing ? "Editar Insumo" : "Nuevo Insumo"}
               </h2>
-              <p className="text-xs text-white/30">
+              <p className="text-xs text-white/70">
                 {editing ? `Modificando "${editing.nombre}"` : "Agregar al inventario"}
               </p>
             </div>
           </div>
           <button onClick={onClose}
-            className="w-8 h-8 rounded-xl flex items-center justify-center text-white/25 hover:text-white/70 hover:bg-white/[0.06] transition-all">
+            className="w-8 h-8 rounded-xl flex items-center justify-center text-white/65 hover:text-white/92 hover:bg-white/[0.06] transition-all">
             <FaTimes className="text-sm" />
           </button>
         </div>
@@ -126,7 +132,8 @@ const InventoryModal = ({ isOpen, onClose, onAdd, onEdit, editing }) => {
 
           <Field label="Nombre" required>
             <input value={form.nombre} onChange={e => set("nombre", e.target.value)}
-              placeholder="Ej: Carne de res, Sal gruesa..." className={inputCls} autoFocus />
+              placeholder="Ej: Carne de res, Sal gruesa..." className={inputCls} autoFocus list="nombres-insumo" />
+            <AvisoNombre id="nombres-insumo" existentes={existentes} revision={revision} />
           </Field>
 
           <div className="grid grid-cols-2 gap-3">
@@ -167,7 +174,7 @@ const InventoryModal = ({ isOpen, onClose, onAdd, onEdit, editing }) => {
           {/* Actions */}
           <div className="flex gap-3 pt-2">
             <button type="button" onClick={onClose} disabled={submitting}
-              className="flex-1 py-2.5 rounded-xl text-sm text-white/40 hover:text-white/70 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] transition-all">
+              className="flex-1 py-2.5 rounded-xl text-sm text-white/78 hover:text-white/92 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] transition-all">
               Cancelar
             </button>
             <button type="submit" disabled={submitting}

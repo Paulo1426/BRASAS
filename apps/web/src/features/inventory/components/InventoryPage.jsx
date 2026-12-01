@@ -23,8 +23,8 @@ const MovimientosTable = ({ movimientos }) => {
   if (movimientos.length === 0) {
     return (
       <div className="glass rounded-2xl p-12 text-center">
-        <FiRefreshCw className="text-4xl text-white/20 mx-auto mb-4" />
-        <p className="text-white/50 font-body">Sin movimientos registrados</p>
+        <FiRefreshCw className="text-4xl text-white/60 mx-auto mb-4" />
+        <p className="text-white/82 font-body">Sin movimientos registrados</p>
       </div>
     );
   }
@@ -40,10 +40,10 @@ const MovimientosTable = ({ movimientos }) => {
             </div>
             <div>
               <p className="text-sm font-medium text-[#2a1810] font-body">{mov.insumo_nombre || "Insumo"}</p>
-              <p className="text-xs text-white/30 font-body">{mov.tipo} · {mov.cantidad} {mov.unidad_medida || ""}</p>
+              <p className="text-xs text-white/70 font-body">{mov.tipo} · {mov.cantidad} {mov.unidad_medida || ""}</p>
             </div>
           </div>
-          <p className="text-xs text-white/40 font-body">
+          <p className="text-xs text-white/78 font-body">
             {mov.created_at ? new Date(mov.created_at).toLocaleDateString("es-CO") : ""}
           </p>
         </div>
@@ -70,7 +70,7 @@ export const InventoryPage = () => {
   }, [tab, fetchMovimientos]);
 
   // Tipos únicos presentes en los insumos cargados
-  const tiposDisponibles = [...new Set((insumos || []).map((i) => i.tipo).filter(Boolean))].sort();
+  const tiposDisponibles = [...new Set((insumos || []).map((i) => i.tipo).filter(Boolean))].sort((a, b) => a.localeCompare(b));
 
   const filteredInsumos = (insumos || []).filter((i) => {
     const matchSearch = i.nombre?.toLowerCase().includes(search.toLowerCase());
@@ -113,8 +113,8 @@ export const InventoryPage = () => {
               <FaBox className="text-xl text-orange-400" />
             </div>
             <div>
-              <h1 className="text-2xl md:text-3xl font-heading font-bold text-[#2a1810]">Inventario</h1>
-              <p className="text-sm text-white/40 font-body">Control de insumos y suministros</p>
+              <h1 className="font-display text-4xl md:text-5xl text-[#2a1810]">Inventario</h1>
+              <p className="text-sm text-white/78 font-body">Control de insumos y suministros</p>
             </div>
           </div>
           {tab === "insumos" && (
@@ -131,7 +131,7 @@ export const InventoryPage = () => {
             return (
               <button key={t.id} onClick={() => setTab(t.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 font-body ${
-                  tab === t.id ? "bg-orange-500/15 text-orange-400 shadow-sm" : "text-white/40 hover:text-white/70"
+                  tab === t.id ? "bg-orange-500/15 text-orange-400 shadow-sm" : "text-white/78 hover:text-white/92"
                 }`}>
                 <Icon className="text-sm" /> {t.label}
               </button>
@@ -142,10 +142,10 @@ export const InventoryPage = () => {
         {tab === "insumos" && (
           <div className="mb-6 space-y-3 animate-fade-in-up opacity-0 stagger-2">
             <div className="relative max-w-md">
-              <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/20 text-sm" />
+              <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/60 text-sm" />
               <input type="text" placeholder="Buscar insumo..." value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full bg-white/[0.04] border border-white/[0.06] rounded-xl pl-10 pr-4 py-2.5 text-sm text-[#2a1810] placeholder:text-white/20 focus:outline-none focus:border-orange-500/30 transition-colors font-body" />
+                className="w-full bg-white/[0.04] border border-white/[0.06] rounded-xl pl-10 pr-4 py-2.5 text-sm text-[#2a1810] placeholder:text-white/60 focus:outline-none focus:border-orange-500/30 transition-colors font-body" />
             </div>
 
             {tiposDisponibles.length > 0 && (
@@ -155,7 +155,7 @@ export const InventoryPage = () => {
                   className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all font-body ${
                     tipoFiltro === ""
                       ? "bg-orange-500/15 text-orange-400 border border-orange-500/30"
-                      : "text-white/40 hover:text-white/70 bg-white/[0.04] border border-transparent"
+                      : "text-white/78 hover:text-white/92 bg-white/[0.04] border border-transparent"
                   }`}>
                   Todos
                 </button>
@@ -166,7 +166,7 @@ export const InventoryPage = () => {
                       className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all font-body flex items-center gap-1.5 ${
                         tipoFiltro === tipo
                           ? "bg-orange-500/15 text-orange-400 border border-orange-500/30"
-                          : "text-white/40 hover:text-white/70 bg-white/[0.04] border border-transparent"
+                          : "text-white/78 hover:text-white/92 bg-white/[0.04] border border-transparent"
                       }`}>
                       {tipo.charAt(0).toUpperCase() + tipo.slice(1)}
                       <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${
@@ -185,8 +185,8 @@ export const InventoryPage = () => {
         ) : tab === "insumos" ? (
           filteredInsumos.length === 0 ? (
             <div className="glass rounded-2xl p-12 text-center">
-              <FiPackage className="text-4xl text-white/20 mx-auto mb-4" />
-              <p className="text-white/50 font-body">
+              <FiPackage className="text-4xl text-white/60 mx-auto mb-4" />
+              <p className="text-white/82 font-body">
                 {search || tipoFiltro ? "No se encontraron insumos con ese filtro" : "No hay insumos registrados"}
               </p>
               {tipoFiltro && (
@@ -212,14 +212,14 @@ export const InventoryPage = () => {
       {deleteId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={closeDeleteModal} />
-          <div className="relative bg-[#dccfb1] border border-white/[0.08] rounded-2xl w-full max-w-sm shadow-2xl shadow-black/60 p-6 space-y-5">
+          <div className="glass denso rounded-2xl w-full max-w-sm shadow-2xl shadow-black/60 p-6 space-y-5">
             <div className="flex items-center gap-4">
               <div className="w-11 h-11 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0">
                 <FaTrash className="text-red-400 text-sm" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-[#2a1810]" style={{ fontFamily: "Georgia, serif" }}>Eliminar insumo</h3>
-                <p className="text-sm text-white/40 mt-0.5">Esta acción no se puede deshacer.</p>
+                <h3 className="text-base font-bold text-[#2a1810]">Eliminar insumo</h3>
+                <p className="text-sm text-white/78 mt-0.5">Esta acción no se puede deshacer.</p>
               </div>
             </div>
             {deleteError && (
@@ -229,7 +229,7 @@ export const InventoryPage = () => {
             )}
             <div className="flex gap-3">
               <button onClick={closeDeleteModal}
-                className="flex-1 py-2.5 rounded-xl text-sm text-white/40 hover:text-white/70 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] transition-all">
+                className="flex-1 py-2.5 rounded-xl text-sm text-white/78 hover:text-white/92 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] transition-all">
                 Cancelar
               </button>
               <button onClick={confirmDelete} disabled={isLoading}
@@ -242,7 +242,7 @@ export const InventoryPage = () => {
         </div>
       )}
 
-      <InventoryModal isOpen={showModal} onClose={handleCloseModal} onAdd={handleAdd} onEdit={handleEdit} editing={editing} />
+      <InventoryModal isOpen={showModal} onClose={handleCloseModal} onAdd={handleAdd} onEdit={handleEdit} editing={editing} existentes={(insumos || []).map((i) => i.nombre)} />
     </div>
   );
 };
