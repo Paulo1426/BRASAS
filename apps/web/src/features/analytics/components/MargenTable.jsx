@@ -5,11 +5,11 @@ export const MargenTable = ({ productos }) => (
     <table className="w-full">
       <thead>
         <tr className="border-b border-white/[0.04]">
-          <th className="text-left px-5 py-3 text-xs font-medium text-white/30 font-body">Producto</th>
-          <th className="text-right px-5 py-3 text-xs font-medium text-white/30 font-body">Precio</th>
-          <th className="text-right px-5 py-3 text-xs font-medium text-white/30 font-body">Costo</th>
-          <th className="text-right px-5 py-3 text-xs font-medium text-white/30 font-body">Margen $</th>
-          <th className="text-right px-5 py-3 text-xs font-medium text-white/30 font-body">%</th>
+          <th className="text-left px-5 py-3 text-xs font-medium text-white/70 font-body">Producto</th>
+          <th className="text-right px-5 py-3 text-xs font-medium text-white/70 font-body">Precio</th>
+          <th className="text-right px-5 py-3 text-xs font-medium text-white/70 font-body">Costo</th>
+          <th className="text-right px-5 py-3 text-xs font-medium text-white/70 font-body">Margen $</th>
+          <th className="text-right px-5 py-3 text-xs font-medium text-white/70 font-body">%</th>
         </tr>
       </thead>
       <tbody>
@@ -20,13 +20,13 @@ export const MargenTable = ({ productos }) => (
                 <span className="text-sm text-[#2a1810] font-body">{p.nombre}</span>
                 {p.margenPct > 50 && <FaTrophy className="text-amber-400 text-xs" />}
               </div>
-              {p.categoria && <span className="text-[10px] text-white/30 font-body">{p.categoria}</span>}
+              {p.categoria && <span className="text-[10px] text-white/70 font-body">{p.categoria}</span>}
             </td>
             <td className="px-5 py-3.5 text-right">
               <span className="text-sm font-number text-[#2a1810]">${p.precio_venta?.toLocaleString()}</span>
             </td>
             <td className="px-5 py-3.5 text-right">
-              <span className="text-sm font-number text-white/50">
+              <span className="text-sm font-number text-white/82">
                 {p.costo_produccion != null ? `$${p.costo_produccion.toLocaleString()}` : "—"}
               </span>
             </td>
@@ -59,7 +59,7 @@ export const MargenMobileList = ({ productos }) => (
       <div key={p.id || i} className="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-white/[0.02]">
         <div>
           <p className="text-sm text-[#2a1810] font-body">{p.nombre}</p>
-          <p className="text-xs text-white/30 font-body">${p.precio_venta?.toLocaleString()}</p>
+          <p className="text-xs text-white/70 font-body">${p.precio_venta?.toLocaleString()}</p>
         </div>
         <div className="text-right">
           <p className={`text-sm font-number font-medium ${p.margen > 0 ? "text-emerald-400" : "text-red-400"}`}>

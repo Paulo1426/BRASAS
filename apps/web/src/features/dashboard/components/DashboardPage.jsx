@@ -43,10 +43,10 @@ const DashboardPage = () => {
             <FaFire className="text-orange-400 text-lg" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-[#2a1810]" style={{ fontFamily: "Georgia, serif" }}>
+            <h1 className="font-display text-4xl text-[#2a1810]">
               Dashboard
             </h1>
-            <p className="text-xs text-white/30">
+            <p className="text-xs text-white/70">
               {user?.nombre ? `Hola, ${user.nombre.split(" ")[0]}` : "Bienvenido"}
             </p>
           </div>
@@ -92,13 +92,13 @@ const DashboardPage = () => {
         </div>
 
         {/* Top productos */}
-        {loading.products
+        {loading.topProducts
           ? <Skeleton h="h-40" />
           : <TopProducts products={topProducts} />
         }
 
         {/* Historial */}
-        {loading.history
+        {loading.actionHistory
           ? <Skeleton h="h-48" />
           : <ActionHistory history={actionHistory} />
         }

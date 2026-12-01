@@ -40,8 +40,8 @@ export const HistoryPage = () => {
             <FaHistory className="text-xl text-orange-400" />
           </div>
           <div>
-            <h1 className="text-2xl md:text-3xl font-heading font-bold text-[#2a1810]">Historial</h1>
-            <p className="text-sm text-white/40 font-body">{subtitulos[rol] || "Historial de acciones"}</p>
+            <h1 className="font-display text-4xl md:text-5xl text-[#2a1810]">Historial</h1>
+            <p className="text-sm text-white/78 font-body">{subtitulos[rol] || "Historial de acciones"}</p>
           </div>
         </div>
 
@@ -60,8 +60,8 @@ export const HistoryPage = () => {
           </div>
         ) : items.length === 0 ? (
           <div className="glass rounded-2xl p-16 text-center">
-            <FaHistory className="text-5xl text-white/10 mx-auto mb-4" />
-            <p className="text-white/40 font-body text-lg">{config.emptyMessage || "Sin registros"}</p>
+            <FaHistory className="text-5xl text-white/40 mx-auto mb-4" />
+            <p className="text-white/78 font-body text-lg">{config.emptyMessage || "Sin registros"}</p>
           </div>
         ) : (
           <>

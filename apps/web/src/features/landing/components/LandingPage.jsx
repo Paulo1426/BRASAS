@@ -7,7 +7,7 @@ import { Differentiator } from "./Differentiator";
 import { LandingFooter } from "./LandingFooter";
 
 export const LandingPage = () => (
-  <div className="min-h-screen bg-[#e6d9bd] overflow-hidden">
+  <div className="min-h-screen overflow-hidden">
     <LandingNavbar />
     <HeroSection />
     <ProblemSolution />

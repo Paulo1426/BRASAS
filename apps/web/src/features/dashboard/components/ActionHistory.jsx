@@ -22,7 +22,7 @@ const ActionHistory = ({ history }) => {
     if (diffHours < 1) return 'Hace minutos';
     if (diffHours < 24) return `Hace ${diffHours}h`;
     if (diffHours < 48) return 'Ayer';
-    return fecha.split(' ')[1];
+    return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('es-CO');
   };
 
   if (!history || history.length === 0) return null;
@@ -47,7 +47,7 @@ const ActionHistory = ({ history }) => {
               </div>
               <div className="flex-1 min-w-0 pb-3">
                 <p className="text-sm font-medium text-white/90 font-body truncate">{action.accion}</p>
-                <div className="flex items-center gap-2 text-xs text-white/40 font-body mt-0.5">
+                <div className="flex items-center gap-2 text-xs text-white/78 font-body mt-0.5">
                   <span className="font-medium text-orange-400/80">{action.usuario}</span>
                   <span>•</span>
                   <span>{formatFecha(action.fecha)}</span>

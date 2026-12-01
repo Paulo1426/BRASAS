@@ -1,10 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-heading: "Plus Jakarta Sans", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --font-number: "JetBrains Mono", monospace;
+  --font-heading: "Manrope", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-number: "Manrope", system-ui, sans-serif;
+  --font-display: "Jersey 10", "Manrope", sans-serif;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
   --color-white: #2a1810;
   --color-orange-50: #fff4ee;
   --color-orange-100: #ffe3d6;
@@ -36,8 +38,8 @@
   --color-surface-secondary: #dccfb1;
   --color-surface-card: #faf3e1;
   --color-text-primary: #2a1810;
-  --color-text-secondary: rgba(42, 24, 16, 0.7);
-  --color-text-tertiary: rgba(42, 24, 16, 0.5);
+  --color-text-secondary: rgba(42, 24, 16, 0.88);
+  --color-text-tertiary: rgba(42, 24, 16, 0.75);
 }
 
 * {
@@ -63,6 +65,7 @@
 }
 
 body {
+  min-height: 100vh;
   font-family: var(--font-body);
   background-color: #e6d9bd;
   color: #2a1810;
@@ -70,9 +73,39 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4, h5, h6, .font-heading {
-  font-family: var(--font-heading);
-  font-synthesis: none;
+/* Fondo líquido: el vidrio necesita color detrás. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 85vmax at 5% 8%, rgb(255 107 53 / .22), transparent 70%),
+    radial-gradient(circle 70vmax at 95% 35%, rgb(250 243 225 / .7), transparent 70%),
+    radial-gradient(circle 80vmax at 20% 75%, rgb(255 107 53 / .22), transparent 70%),
+    radial-gradient(circle 75vmax at 90% 100%, rgb(255 107 53 / .22), transparent 70%);
+  animation: flotar 12s ease-in-out infinite alternate;
+}
+
+@keyframes flotar {
+  from { transform: translate(-3%, -2%); }
+  to   { transform: translate(3%, 2%); }
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-synthesis: none;
+  }
+}
+
+/* Jersey 10: solo títulos grandes. */
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: .04em;
+  line-height: 1;
 }
 
 @keyframes fade-in-up {
@@ -177,19 +210,56 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 .stagger-7 { animation-delay: 0.7s; }
 .stagger-8 { animation-delay: 0.8s; }
 
-.glass {
-  background: #faf3e1;
-  border: 2px solid #2a1810;
-  box-shadow: 4px 4px 0 #2a1810;
+/* En @layer para que las utilidades (absolute, rounded, bg) puedan ganar. */
+/* shortcut: blur también en tarjetas de listas; quitarlo ahí si el scroll se traba. */
+@layer components {
+  .glass {
+    position: relative;
+    border-radius: 24px;
+    background:
+      linear-gradient(135deg, rgb(250 243 225 / .75), rgb(250 243 225 / .35));
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    /* Sombra hacia abajo, en el café de la app, más canto inferior. */
+    box-shadow:
+      inset 0 -4px 8px rgb(42 24 16 / .16),
+      0 8px 10px -2px rgb(42 24 16 / .4),
+      0 24px 36px -8px rgb(42 24 16 / .55);
+  }
+
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgb(255 255 255 / .95), rgb(255 255 255 / .45));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Diálogos: casi opaco. */
+  .glass.denso { background: rgb(220 207 177 / .92); }
+
+  .glass-hover { transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .3s; }
+  .glass-hover:hover { transform: translateY(-2px); box-shadow: inset 0 -4px 8px rgb(42 24 16 / .16), 0 10px 14px -2px rgb(42 24 16 / .45), 0 30px 44px -8px rgb(42 24 16 / .6); }
 }
 
-.glass-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+:is(button, a).bg-orange-600 {
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / .25), transparent 50%);
+}
+:is(button, a).bg-orange-600:active:not(:disabled) { transform: scale(.96); }
+:is(button, a):focus-visible { outline: 3px solid #2a1810; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
 }
 
-.glass-hover:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 #2a1810;
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgb(250 243 225 / .92); }
 }
 
 .glow-border:focus-within {

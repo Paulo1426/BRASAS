@@ -41,8 +41,8 @@ export const MisEmpleadosPage = () => {
             <FaUsers className="text-xl text-orange-400" />
           </div>
           <div>
-            <h1 className="text-2xl md:text-3xl font-heading font-bold text-[#2a1810]">Mi Equipo</h1>
-            <p className="text-sm text-white/40 font-body">Empleados registrados en tu local</p>
+            <h1 className="font-display text-4xl md:text-5xl text-[#2a1810]">Mi Equipo</h1>
+            <p className="text-sm text-white/78 font-body">Empleados registrados en tu local</p>
           </div>
         </div>
 
@@ -53,7 +53,7 @@ export const MisEmpleadosPage = () => {
 
         {/* Lista de empleados */}
         <div className="animate-fade-in-up opacity-0 stagger-2">
-          <h2 className="text-sm font-medium text-white/40 font-body uppercase tracking-wider mb-3">
+          <h2 className="text-sm font-medium text-white/78 font-body uppercase tracking-wider mb-3">
             Empleados ({empleados.length})
           </h2>
 
@@ -72,9 +72,9 @@ export const MisEmpleadosPage = () => {
             </div>
           ) : empleados.length === 0 ? (
             <div className="glass rounded-2xl p-14 text-center">
-              <FaUsers className="text-5xl text-white/10 mx-auto mb-4" />
-              <p className="text-white/40 font-body text-lg">Aún no tienes empleados registrados</p>
-              <p className="text-white/20 text-sm font-body mt-1">
+              <FaUsers className="text-5xl text-white/40 mx-auto mb-4" />
+              <p className="text-white/78 font-body text-lg">Aún no tienes empleados registrados</p>
+              <p className="text-white/60 text-sm font-body mt-1">
                 Comparte el código de invitación para que se registren
               </p>
             </div>
@@ -84,7 +84,7 @@ export const MisEmpleadosPage = () => {
                 <div key={emp.id} className="glass rounded-2xl p-4 glass-hover">
                   <div className="flex items-center gap-4">
                     <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center shrink-0">
-                      <FaUser className="text-white/30 text-sm" />
+                      <FaUser className="text-white/70 text-sm" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
@@ -92,13 +92,13 @@ export const MisEmpleadosPage = () => {
                         <FaCircle className={`text-[6px] shrink-0 ${emp.activo ? "text-green-400" : "text-red-400"}`} />
                       </div>
                       <div className="flex items-center gap-1.5 mt-0.5">
-                        <FaEnvelope className="text-[10px] text-white/20" />
-                        <p className="text-xs text-white/40 font-body truncate">{emp.email}</p>
+                        <FaEnvelope className="text-[10px] text-white/60" />
+                        <p className="text-xs text-white/78 font-body truncate">{emp.email}</p>
                       </div>
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="text-[10px] text-white/30 font-body">Desde</p>
-                      <p className="text-xs text-white/50 font-number">{fmt(emp.created_at)}</p>
+                      <p className="text-[10px] text-white/70 font-body">Desde</p>
+                      <p className="text-xs text-white/82 font-number">{fmt(emp.created_at)}</p>
                     </div>
                   </div>
                 </div>

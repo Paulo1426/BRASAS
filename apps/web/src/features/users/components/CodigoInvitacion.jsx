@@ -47,7 +47,7 @@ export const CodigoInvitacion = () => {
         </div>
         <div>
           <h3 className="text-sm font-semibold text-[#2a1810] font-body">Código de empleados</h3>
-          <p className="text-xs text-white/30 font-body">Comparte este código para que tus empleados se registren</p>
+          <p className="text-xs text-white/70 font-body">Comparte este código para que tus empleados se registren</p>
         </div>
       </div>
 
@@ -60,7 +60,7 @@ export const CodigoInvitacion = () => {
           {codigo ? (
             <span className="text-2xl font-number font-bold text-orange-400 tracking-[0.4em]">{codigo}</span>
           ) : (
-            <span className="text-sm text-white/30 font-body">Sin código generado</span>
+            <span className="text-sm text-white/70 font-body">Sin código generado</span>
           )}
         </div>
 
@@ -68,7 +68,7 @@ export const CodigoInvitacion = () => {
           <button
             onClick={copiar}
             title="Copiar código"
-            className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-white/40 hover:text-white hover:bg-white/[0.08] transition-all"
+            className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-white/78 hover:text-white hover:bg-white/[0.08] transition-all"
           >
             {copied ? <FaCheck className="text-green-400 text-sm" /> : <FaCopy className="text-sm" />}
           </button>
@@ -85,7 +85,7 @@ export const CodigoInvitacion = () => {
       </div>
 
       {codigo && (
-        <p className="text-[11px] text-white/20 font-body mt-3">
+        <p className="text-[11px] text-white/60 font-body mt-3">
           Al regenerar el código, el anterior queda inválido para nuevos registros.
         </p>
       )}

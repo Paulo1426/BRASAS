@@ -21,35 +21,35 @@ export const ResumenCards = ({ totalProductos, resumen }) => {
 
       {/* Productos en carta */}
       <div className="glass rounded-2xl p-4 xl:p-5">
-        <p className="text-[10px] text-white/40 font-body uppercase tracking-wider mb-1">Productos</p>
+        <p className="text-[10px] text-white/78 font-body uppercase tracking-wider mb-1">Productos</p>
         <p className="text-2xl font-bold font-number text-[#2a1810]">{totalProductos}</p>
-        <p className="text-[10px] text-white/25 font-body mt-1">en carta</p>
+        <p className="text-[10px] text-white/65 font-body mt-1">en carta</p>
       </div>
 
       {/* Pedidos completados */}
       <div className="glass rounded-2xl p-4 xl:p-5">
-        <p className="text-[10px] text-white/40 font-body uppercase tracking-wider mb-1">Pedidos</p>
+        <p className="text-[10px] text-white/78 font-body uppercase tracking-wider mb-1">Pedidos</p>
         <p className="text-2xl font-bold font-number text-orange-400">{cantidad_pedidos}</p>
-        <p className="text-[10px] text-white/25 font-body mt-1">completados</p>
+        <p className="text-[10px] text-white/65 font-body mt-1">completados</p>
       </div>
 
       {/* Ticket promedio */}
       <div className="glass rounded-2xl p-4 xl:p-5">
-        <p className="text-[10px] text-white/40 font-body uppercase tracking-wider mb-1">Ticket prom.</p>
+        <p className="text-[10px] text-white/78 font-body uppercase tracking-wider mb-1">Ticket prom.</p>
         <p className="text-lg font-bold font-number text-[#2a1810]">{fmt(ticket_promedio)}</p>
-        <p className="text-[10px] text-white/25 font-body mt-1">por pedido</p>
+        <p className="text-[10px] text-white/65 font-body mt-1">por pedido</p>
       </div>
 
       {/* Lo que vendiste */}
       <div className="glass rounded-2xl p-4 xl:p-5">
-        <p className="text-[10px] text-white/40 font-body uppercase tracking-wider mb-1">Vendido</p>
+        <p className="text-[10px] text-white/78 font-body uppercase tracking-wider mb-1">Vendido</p>
         <p className="text-lg font-bold font-number text-emerald-400">{fmt(ingresos)}</p>
-        <p className="text-[10px] text-white/25 font-body mt-1">pedidos completados</p>
+        <p className="text-[10px] text-white/65 font-body mt-1">pedidos completados</p>
       </div>
 
       {/* Ganancia neta */}
       <div className="glass rounded-2xl p-4 xl:p-5">
-        <p className="text-[10px] text-white/40 font-body uppercase tracking-wider mb-1">Ganancia neta</p>
+        <p className="text-[10px] text-white/78 font-body uppercase tracking-wider mb-1">Ganancia neta</p>
         <p className={`text-lg font-bold font-number ${utilColor}`}>{fmt(utilidad)}</p>
         <div className="flex items-center gap-1 mt-1">
           {varUtil !== null ? (
@@ -58,14 +58,14 @@ export const ResumenCards = ({ totalProductos, resumen }) => {
               {Math.abs(varUtil).toFixed(1)}% vs antes
             </span>
           ) : (
-            <p className="text-[10px] text-white/25 font-body">ventas − costos</p>
+            <p className="text-[10px] text-white/65 font-body">ventas − costos</p>
           )}
         </div>
       </div>
 
       {/* Margen */}
       <div className="glass rounded-2xl p-4 xl:p-5">
-        <p className="text-[10px] text-white/40 font-body uppercase tracking-wider mb-1">Margen</p>
+        <p className="text-[10px] text-white/78 font-body uppercase tracking-wider mb-1">Margen</p>
         <p className={`text-2xl font-bold font-number ${margenColor}`}>{margen.toFixed(1)}%</p>
         <p className="text-[10px] font-body mt-1">
           {margen > 30

@@ -1,7 +1,7 @@
 import { TIPOS_ACCION } from "../config/historyViewConfig";
 
 const inputClass =
-  "bg-white/[0.04] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white/70 placeholder:text-white/20 focus:outline-none focus:border-orange-500/30 transition-colors font-body w-full";
+  "bg-white/[0.04] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white/92 placeholder:text-white/60 focus:outline-none focus:border-orange-500/30 transition-colors font-body w-full";
 
 export const HistoryFilters = ({ config, filtros, onChange, usuarios = [] }) => {
   const { filters, entidades } = config;

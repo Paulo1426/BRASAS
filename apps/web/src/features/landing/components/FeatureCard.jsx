@@ -6,7 +6,7 @@ export const FeatureCard = ({ icon: Icon, title, desc, accent }) => (
         <Icon className="text-2xl text-orange-400" />
       </div>
       <h3 className="text-xl font-heading font-bold text-[#2a1810] mb-3">{title}</h3>
-      <p className="text-white/50 font-body leading-relaxed text-sm">{desc}</p>
+      <p className="text-white/82 font-body leading-relaxed text-sm">{desc}</p>
     </div>
   </div>
 );

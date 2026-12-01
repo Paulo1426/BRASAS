@@ -84,15 +84,15 @@ export const ProductSelector = ({ value, onChange }) => {
       >
         {selected
           ? <span className="text-[#2a1810] font-body flex-1 truncate">{selected.nombre}</span>
-          : <span className="text-white/20 font-body flex-1">Seleccionar plato...</span>
+          : <span className="text-white/60 font-body flex-1">Seleccionar plato...</span>
         }
         <div className="flex items-center gap-1 shrink-0">
           {selected && (
-            <span onClick={handleClear} className="text-white/20 hover:text-white/50 transition-colors p-0.5">
+            <span onClick={handleClear} className="text-white/60 hover:text-white/82 transition-colors p-0.5">
               <FaTimes className="text-[10px]" />
             </span>
           )}
-          <FaChevronDown className={`text-white/20 text-xs transition-transform ${open ? "rotate-180" : ""}`} />
+          <FaChevronDown className={`text-white/60 text-xs transition-transform ${open ? "rotate-180" : ""}`} />
         </div>
       </button>
 
@@ -102,12 +102,12 @@ export const ProductSelector = ({ value, onChange }) => {
           {/* Buscador */}
           <div className="p-2 border-b border-white/[0.04]">
             <div className="relative">
-              <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-white/20 text-xs" />
+              <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60 text-xs" />
               <input ref={searchRef} type="text" placeholder="Buscar plato..." value={search}
                 onChange={(e) => { setSearch(e.target.value); setCategoriaActiva(null); }}
-                className="w-full bg-white/[0.04] rounded-lg pl-8 pr-3 py-2 text-xs text-[#2a1810] placeholder:text-white/20 focus:outline-none font-body" />
+                className="w-full bg-white/[0.04] rounded-lg pl-8 pr-3 py-2 text-xs text-[#2a1810] placeholder:text-white/60 focus:outline-none font-body" />
               {search && (
-                <button onClick={() => setSearch("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-white/20 hover:text-white/50">
+                <button onClick={() => setSearch("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-white/60 hover:text-white/82">
                   <FaTimes className="text-[10px]" />
                 </button>
               )}
@@ -119,14 +119,14 @@ export const ProductSelector = ({ value, onChange }) => {
             <div className="flex gap-1 px-2 py-1.5 border-b border-white/[0.04] overflow-x-auto scrollbar-none">
               <button
                 onClick={() => setCategoriaActiva(null)}
-                className={`shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-medium transition-colors ${!categoriaActiva ? "bg-orange-500/20 text-orange-400" : "text-white/30 hover:text-white/60 hover:bg-white/[0.04]"}`}
+                className={`shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-medium transition-colors ${!categoriaActiva ? "bg-orange-500/20 text-orange-400" : "text-white/70 hover:text-white/88 hover:bg-white/[0.04]"}`}
               >
                 Todos
               </button>
               {categorias.map(cat => (
                 <button key={cat.id}
                   onClick={() => setCategoriaActiva(categoriaActiva === cat.id ? null : cat.id)}
-                  className={`shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-medium transition-colors ${categoriaActiva === cat.id ? "bg-orange-500/20 text-orange-400" : "text-white/30 hover:text-white/60 hover:bg-white/[0.04]"}`}
+                  className={`shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-medium transition-colors ${categoriaActiva === cat.id ? "bg-orange-500/20 text-orange-400" : "text-white/70 hover:text-white/88 hover:bg-white/[0.04]"}`}
                 >
                   {cat.nombre}
                 </button>
@@ -140,14 +140,14 @@ export const ProductSelector = ({ value, onChange }) => {
               // Vista agrupada por categoría
               grupos.map(([categoria, catItems]) => (
                 <div key={categoria}>
-                  <p className="px-4 pt-2.5 pb-1 text-[9px] font-semibold tracking-widest uppercase text-white/20">
+                  <p className="px-4 pt-2.5 pb-1 text-[9px] font-semibold tracking-widest uppercase text-white/60">
                     {categoria}
                   </p>
                   {catItems.map(renderItem)}
                 </div>
               ))
             ) : filtered.length === 0 ? (
-              <p className="p-4 text-xs text-white/30 text-center font-body">Sin resultados</p>
+              <p className="p-4 text-xs text-white/70 text-center font-body">Sin resultados</p>
             ) : (
               filtered.map(renderItem)
             )}

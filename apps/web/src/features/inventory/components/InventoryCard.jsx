@@ -31,11 +31,11 @@ const InventoryCard = ({ item, onEdit, onDelete }) => {
               <h3 className="text-base font-semibold text-[#2a1810] font-body truncate">{item.nombre}</h3>
               {cat
                 ? <span className={`text-[10px] px-2 py-0.5 rounded-full border font-medium ${cat.color}`}>{cat.label}</span>
-                : item.tipo && <span className="text-[10px] px-2 py-0.5 rounded-full border font-medium text-white/40 bg-white/[0.04] border-white/[0.08]">{item.tipo}</span>
+                : item.tipo && <span className="text-[10px] px-2 py-0.5 rounded-full border font-medium text-white/78 bg-white/[0.04] border-white/[0.08]">{item.tipo}</span>
               }
             </div>
             {costo > 0 && (
-              <p className="text-xs text-white/30 font-body flex items-center gap-1">
+              <p className="text-xs text-white/70 font-body flex items-center gap-1">
                 <FiDollarSign className="text-[10px]" />
                 ${costo.toLocaleString()} / {unidad}
               </p>
@@ -46,18 +46,18 @@ const InventoryCard = ({ item, onEdit, onDelete }) => {
         <div className="flex items-center gap-6 lg:gap-8 flex-wrap">
           <div className="text-center min-w-[80px]">
             <p className="text-2xl font-bold font-number text-[#2a1810]">{stockActual}</p>
-            <p className="text-[10px] text-white/40 font-body uppercase tracking-wider">{unidad}</p>
+            <p className="text-[10px] text-white/78 font-body uppercase tracking-wider">{unidad}</p>
           </div>
 
           <div className="flex-1 min-w-[120px] lg:w-40">
-            <div className="flex justify-between text-xs text-white/40 mb-1.5 font-body">
+            <div className="flex justify-between text-xs text-white/78 mb-1.5 font-body">
               <span>Stock</span>
               <span className={status.label === "Crítico" ? "text-red-400" : status.label === "Bajo" ? "text-yellow-400" : "text-green-400"}>{Math.round(percentage)}%</span>
             </div>
             <div className="w-full bg-white/[0.06] rounded-full h-2 overflow-hidden">
               <div className={`h-full rounded-full transition-all duration-700 ${status.bar}`} style={{ width: `${percentage}%` }} />
             </div>
-            <div className="flex justify-between text-[10px] text-white/30 mt-1 font-body">
+            <div className="flex justify-between text-[10px] text-white/70 mt-1 font-body">
               <span>Min: {stockMinimo}</span>
               <span>Actual: {stockActual}</span>
             </div>
@@ -66,11 +66,11 @@ const InventoryCard = ({ item, onEdit, onDelete }) => {
           {totalValor > 0 && (
             <div className="text-center min-w-[90px]">
               <p className="text-sm font-bold font-number text-[#2a1810]">${totalValor.toLocaleString()}</p>
-              <p className="text-[10px] text-white/30 font-body uppercase tracking-wider">Valor total</p>
+              <p className="text-[10px] text-white/70 font-body uppercase tracking-wider">Valor total</p>
             </div>
           )}
 
-          <div className="hidden md:flex items-center gap-2 text-xs text-white/40 font-body min-w-[100px]">
+          <div className="hidden md:flex items-center gap-2 text-xs text-white/78 font-body min-w-[100px]">
             <FiClock className="shrink-0" />
             <span>{fecha ? formatFecha(fecha) : "—"}</span>
           </div>
@@ -83,13 +83,13 @@ const InventoryCard = ({ item, onEdit, onDelete }) => {
           <div className="flex items-center gap-1 shrink-0">
             {onEdit && (
               <button onClick={() => onEdit(item)}
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-orange-400 hover:bg-orange-500/10 transition-all">
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-white/70 hover:text-orange-400 hover:bg-orange-500/10 transition-all">
                 <FaEdit className="text-xs" />
               </button>
             )}
             {onDelete && (
               <button onClick={() => onDelete(item.id)}
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-red-400 hover:bg-red-500/10 transition-all">
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-white/70 hover:text-red-400 hover:bg-red-500/10 transition-all">
                 <FaTrash className="text-xs" />
               </button>
             )}

@@ -95,7 +95,7 @@ export const Sidebar = () => {
   const location   = useLocation();
 
   const rolKey   = (user?.rol || "").toUpperCase();
-  const config   = NAV[rolKey] || { sections: [], badge: { label: rolKey, color: "bg-[#f5ead6]/10 text-[#f5ead6]/60 border-[#f5ead6]/20" } };
+  const config   = NAV[rolKey] || { sections: [], badge: { label: rolKey, color: "bg-[#f5ead6]/10 text-[#f5ead6]/88 border-[#f5ead6]/20" } };
   const sections = config.sections;
   const badge    = config.badge;
 
@@ -115,10 +115,10 @@ export const Sidebar = () => {
             <h1 className="text-base font-bold text-[#fff9ec] leading-tight tracking-tight">
               Brasas OS
             </h1>
-            <p className="text-[10px] text-[#f5ead6]/50 font-mono tracking-wider">v2.0</p>
+            <p className="text-[10px] text-[#f5ead6]/82 font-mono tracking-wider">v2.0</p>
           </div>
           <button onClick={() => setMobileOpen(false)}
-            className="lg:hidden w-7 h-7 rounded-lg flex items-center justify-center text-[#f5ead6]/60 hover:text-[#fff9ec] transition-colors">
+            className="lg:hidden w-7 h-7 rounded-lg flex items-center justify-center text-[#f5ead6]/88 hover:text-[#fff9ec] transition-colors">
             <FaTimes className="text-xs" />
           </button>
         </div>
@@ -134,7 +134,7 @@ export const Sidebar = () => {
       <nav className="flex-1 px-3 pb-3 overflow-y-auto space-y-5">
         {sections.map((section) => (
           <div key={section.label}>
-            <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[#f5ead6]/50 px-3 mb-1.5">
+            <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[#f5ead6]/82 px-3 mb-1.5">
               {section.label}
             </p>
             <div className="space-y-0.5">
@@ -146,13 +146,13 @@ export const Sidebar = () => {
                     className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-150 text-left group relative
                       ${isActive
                         ? "bg-[#ff6b35] text-[#fff9ec] shadow-md shadow-black/30"
-                        : "text-[#f5ead6]/75 hover:text-[#fff9ec] hover:bg-[#f5ead6]/10"
+                        : "text-[#f5ead6]/95 hover:text-[#fff9ec] hover:bg-[#f5ead6]/10"
                       }`}>
                     {/* Active indicator */}
                     {isActive && (
                       <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-[#fff9ec] rounded-r-full" />
                     )}
-                    <Icon className={`text-base shrink-0 ${isActive ? "text-[#fff9ec]" : "text-[#f5ead6]/60 group-hover:text-[#fff9ec]"}`} />
+                    <Icon className={`text-base shrink-0 ${isActive ? "text-[#fff9ec]" : "text-[#f5ead6]/88 group-hover:text-[#fff9ec]"}`} />
                     <span className="font-medium text-[14px]">{item.label}</span>
                   </button>
                 );
@@ -169,12 +169,12 @@ export const Sidebar = () => {
             <Avatar nombre={user.nombre} />
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-[#fff9ec] truncate">{user.nombre || "Usuario"}</p>
-              <p className="text-[11px] text-[#f5ead6]/60 truncate">{user.email || ""}</p>
+              <p className="text-[11px] text-[#f5ead6]/88 truncate">{user.email || ""}</p>
             </div>
           </div>
         )}
         <button onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-[#f5ead6]/70 hover:text-red-300 hover:bg-red-500/10 transition-all duration-150 group">
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-[#f5ead6]/92 hover:text-red-300 hover:bg-red-500/10 transition-all duration-150 group">
           <FaSignOutAlt className="text-base shrink-0 group-hover:text-red-400 transition-colors" />
           <span className="font-medium text-[14px]">Cerrar sesión</span>
         </button>
@@ -186,7 +186,7 @@ export const Sidebar = () => {
     <>
       {/* Mobile toggle */}
       <button onClick={() => setMobileOpen(!mobileOpen)}
-        className="fixed top-4 left-4 z-50 w-10 h-10 bg-[#2a1810] border border-[#f5ead6]/20 rounded-xl flex items-center justify-center text-[#f5ead6]/80 hover:text-[#fff9ec] transition-all lg:hidden shadow-lg">
+        className="fixed top-4 left-4 z-50 w-10 h-10 bg-[#2a1810] border border-[#f5ead6]/20 rounded-xl flex items-center justify-center text-[#f5ead6]/95 hover:text-[#fff9ec] transition-all lg:hidden shadow-lg">
         {mobileOpen ? <FaTimes /> : <FaBars />}
       </button>
 

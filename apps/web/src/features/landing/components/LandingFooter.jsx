@@ -10,7 +10,7 @@ export const LandingFooter = () => (
           </div>
           <span className="font-heading font-bold text-[#2a1810]">Brasas OS</span>
         </div>
-        <div className="flex items-center gap-8 text-sm text-white/30 font-body">
+        <div className="flex items-center gap-8 text-sm text-white/70 font-body">
           <span>© {new Date().getFullYear()} Brasas OS</span>
           <span className="hidden sm:inline">Inteligencia financiera para restaurantes</span>
         </div>

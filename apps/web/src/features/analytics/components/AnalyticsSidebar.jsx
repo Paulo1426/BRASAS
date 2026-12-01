@@ -8,12 +8,12 @@ export const RentablesList = ({ productos }) => {
         <FaTrophy className="text-amber-400 text-sm" />
         Más rentables
       </h3>
-      {rentables.length === 0 ? <p className="text-xs text-white/30 font-body">Sin datos</p> : (
+      {rentables.length === 0 ? <p className="text-xs text-white/70 font-body">Sin datos</p> : (
         <div className="space-y-3">
           {rentables.map((p, i) => (
             <div key={i} className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-number text-white/20 w-4">{i + 1}</span>
+                <span className="text-xs font-number text-white/60 w-4">{i + 1}</span>
                 <span className="text-xs text-[#2a1810] font-body truncate max-w-[120px]">{p.nombre}</span>
               </div>
               <div className="flex items-center gap-1.5">
@@ -36,7 +36,7 @@ export const AlertasList = ({ productos }) => {
         <FaExclamationTriangle className="text-amber-400 text-sm" />
         Alertas de margen bajo
       </h3>
-      {alertas.length === 0 ? <p className="text-xs text-white/30 font-body">Sin alertas</p> : (
+      {alertas.length === 0 ? <p className="text-xs text-white/70 font-body">Sin alertas</p> : (
         <div className="space-y-2">
           {alertas.map((p, i) => (
             <div key={i} className="flex items-center justify-between">

@@ -69,10 +69,10 @@ const ProductPicker = ({ value, onChange, usedIds }) => {
       <div className="flex-1 flex items-center justify-between bg-white/[0.04] border border-white/[0.07] rounded-xl px-4 py-2.5">
         <div>
           <p className="text-sm text-[#2a1810] font-medium">{selected.nombre}</p>
-          <p className="text-xs text-white/35 font-mono">${selected.precio_venta?.toLocaleString("es-CO")}</p>
+          <p className="text-xs text-white/72 font-mono">${selected.precio_venta?.toLocaleString("es-CO")}</p>
         </div>
         <button type="button" onClick={() => onChange("")}
-          className="text-white/20 hover:text-white/60 transition-colors">
+          className="text-white/60 hover:text-white/88 transition-colors">
           <FaTimes className="text-xs" />
         </button>
       </div>
@@ -83,8 +83,8 @@ const ProductPicker = ({ value, onChange, usedIds }) => {
     <div ref={ref} className="flex-1 relative">
       <button type="button" onClick={() => setOpen(!open)}
         className="w-full bg-white/[0.04] border border-white/[0.07] rounded-xl px-4 py-2.5 text-sm text-left flex items-center justify-between gap-2 hover:border-white/[0.14] transition-colors focus:outline-none focus:border-orange-500/40">
-        <span className="text-white/20">Seleccionar plato...</span>
-        <FaChevronDown className={`text-white/20 text-xs transition-transform shrink-0 ${open ? "rotate-180" : ""}`} />
+        <span className="text-white/60">Seleccionar plato...</span>
+        <FaChevronDown className={`text-white/60 text-xs transition-transform shrink-0 ${open ? "rotate-180" : ""}`} />
       </button>
 
       {open && (
@@ -92,12 +92,12 @@ const ProductPicker = ({ value, onChange, usedIds }) => {
           {/* Buscador */}
           <div className="p-2 border-b border-white/[0.04]">
             <div className="relative">
-              <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-white/20 text-xs" />
+              <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60 text-xs" />
               <input ref={inputRef} type="text" placeholder="Buscar plato..." value={search}
                 onChange={e => { setSearch(e.target.value); setCategoriaActiva(null); }}
-                className="w-full bg-white/[0.04] rounded-lg pl-8 pr-3 py-2 text-xs text-[#2a1810] placeholder:text-white/20 focus:outline-none" />
+                className="w-full bg-white/[0.04] rounded-lg pl-8 pr-3 py-2 text-xs text-[#2a1810] placeholder:text-white/60 focus:outline-none" />
               {search && (
-                <button type="button" onClick={() => setSearch("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-white/20 hover:text-white/50">
+                <button type="button" onClick={() => setSearch("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-white/60 hover:text-white/82">
                   <FaTimes className="text-[10px]" />
                 </button>
               )}
@@ -108,12 +108,12 @@ const ProductPicker = ({ value, onChange, usedIds }) => {
           {!search && categorias.length > 1 && (
             <div className="flex gap-1 px-2 py-1.5 border-b border-white/[0.04] overflow-x-auto">
               <button type="button" onClick={() => setCategoriaActiva(null)}
-                className={`shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-medium transition-colors ${!categoriaActiva ? "bg-orange-500/20 text-orange-400" : "text-white/30 hover:text-white/60 hover:bg-white/[0.04]"}`}>
+                className={`shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-medium transition-colors ${!categoriaActiva ? "bg-orange-500/20 text-orange-400" : "text-white/70 hover:text-white/88 hover:bg-white/[0.04]"}`}>
                 Todos
               </button>
               {categorias.map(cat => (
                 <button type="button" key={cat.id} onClick={() => setCategoriaActiva(categoriaActiva === cat.id ? null : cat.id)}
-                  className={`shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-medium transition-colors ${categoriaActiva === cat.id ? "bg-orange-500/20 text-orange-400" : "text-white/30 hover:text-white/60 hover:bg-white/[0.04]"}`}>
+                  className={`shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-medium transition-colors ${categoriaActiva === cat.id ? "bg-orange-500/20 text-orange-400" : "text-white/70 hover:text-white/88 hover:bg-white/[0.04]"}`}>
                   {cat.nombre}
                 </button>
               ))}
@@ -125,12 +125,12 @@ const ProductPicker = ({ value, onChange, usedIds }) => {
             {grupos ? (
               grupos.map(([cat, catItems]) => (
                 <div key={cat}>
-                  <p className="px-4 pt-2.5 pb-1 text-[9px] font-semibold tracking-widest uppercase text-white/20">{cat}</p>
+                  <p className="px-4 pt-2.5 pb-1 text-[9px] font-semibold tracking-widest uppercase text-white/60">{cat}</p>
                   {catItems.map(renderItem)}
                 </div>
               ))
             ) : filtered.length === 0 ? (
-              <p className="p-4 text-xs text-white/30 text-center">Sin resultados</p>
+              <p className="p-4 text-xs text-white/70 text-center">Sin resultados</p>
             ) : (
               filtered.map(renderItem)
             )}
@@ -172,7 +172,7 @@ export const OrderCreateModal = ({ isOpen, isLoading, onSubmit, onClose }) => {
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative bg-[#dccfb1] border border-white/[0.08] rounded-2xl w-full max-w-4xl shadow-2xl shadow-black/60 animate-fade-in-up flex flex-col max-h-[92vh] min-h-[70vh]">
+      <div className="glass denso rounded-2xl w-full max-w-4xl shadow-2xl shadow-black/60 animate-fade-in-up flex flex-col max-h-[92vh] min-h-[70vh]">
 
         {/* Header */}
         <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-white/[0.06] shrink-0">
@@ -181,14 +181,14 @@ export const OrderCreateModal = ({ isOpen, isLoading, onSubmit, onClose }) => {
               <FaShoppingCart className="text-blue-400 text-sm" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#2a1810]" style={{ fontFamily: "Georgia, serif" }}>
+              <h2 className="text-base font-bold text-[#2a1810]">
                 Nuevo Pedido
               </h2>
-              <p className="text-xs text-white/30">Seleccioná los platos</p>
+              <p className="text-xs text-white/70">Seleccioná los platos</p>
             </div>
           </div>
           <button onClick={onClose}
-            className="w-8 h-8 rounded-xl flex items-center justify-center text-white/25 hover:text-white/70 hover:bg-white/[0.06] transition-all">
+            className="w-8 h-8 rounded-xl flex items-center justify-center text-white/65 hover:text-white/92 hover:bg-white/[0.06] transition-all">
             <FaTimes className="text-sm" />
           </button>
         </div>
@@ -206,12 +206,12 @@ export const OrderCreateModal = ({ isOpen, isLoading, onSubmit, onClose }) => {
               {/* Cantidad */}
               <div className="flex items-center bg-white/[0.04] border border-white/[0.07] rounded-xl shrink-0 overflow-hidden">
                 <button type="button" onClick={() => setCantidad(idx, linea.cantidad - 1)}
-                  className="w-9 h-10 flex items-center justify-center text-white/30 hover:text-white hover:bg-white/[0.06] transition-all">
+                  className="w-9 h-10 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/[0.06] transition-all">
                   <FaMinus className="text-[10px]" />
                 </button>
                 <span className="w-8 text-center text-sm font-mono text-[#2a1810]">{linea.cantidad}</span>
                 <button type="button" onClick={() => setCantidad(idx, linea.cantidad + 1)}
-                  className="w-9 h-10 flex items-center justify-center text-white/30 hover:text-white hover:bg-white/[0.06] transition-all">
+                  className="w-9 h-10 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/[0.06] transition-all">
                   <FaPlus className="text-[10px]" />
                 </button>
               </div>
@@ -221,7 +221,7 @@ export const OrderCreateModal = ({ isOpen, isLoading, onSubmit, onClose }) => {
                 {linea.producto_id && (() => {
                   const item = menuItems.find(m => m.id === linea.producto_id);
                   return item ? (
-                    <p className="text-xs font-mono text-white/50">
+                    <p className="text-xs font-mono text-white/82">
                       ${(item.precio_venta * linea.cantidad).toLocaleString("es-CO")}
                     </p>
                   ) : null;
@@ -231,7 +231,7 @@ export const OrderCreateModal = ({ isOpen, isLoading, onSubmit, onClose }) => {
               {/* Eliminar */}
               {lineas.length > 1 && (
                 <button type="button" onClick={() => removeLinea(idx)}
-                  className="w-10 h-10 flex items-center justify-center text-white/20 hover:text-red-400 hover:bg-red-500/8 rounded-xl transition-all shrink-0">
+                  className="w-10 h-10 flex items-center justify-center text-white/60 hover:text-red-400 hover:bg-red-500/8 rounded-xl transition-all shrink-0">
                   <FaTrash className="text-xs" />
                 </button>
               )}
@@ -248,7 +248,7 @@ export const OrderCreateModal = ({ isOpen, isLoading, onSubmit, onClose }) => {
         <div className="px-6 py-4 border-t border-white/[0.06] shrink-0">
           {total > 0 && (
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs text-white/35 uppercase tracking-wider">Total estimado</span>
+              <span className="text-xs text-white/72 uppercase tracking-wider">Total estimado</span>
               <span className="text-lg font-bold text-[#2a1810] font-mono">
                 ${total.toLocaleString("es-CO")}
               </span>
@@ -256,7 +256,7 @@ export const OrderCreateModal = ({ isOpen, isLoading, onSubmit, onClose }) => {
           )}
           <div className="flex gap-3">
             <button type="button" onClick={onClose}
-              className="flex-1 py-2.5 rounded-xl text-sm text-white/40 hover:text-white/70 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] transition-all">
+              className="flex-1 py-2.5 rounded-xl text-sm text-white/78 hover:text-white/92 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] transition-all">
               Cancelar
             </button>
             <button onClick={handleSubmit} disabled={isLoading || !lineas.some(l => l.producto_id)}

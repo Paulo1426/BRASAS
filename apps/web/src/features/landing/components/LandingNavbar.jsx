@@ -13,16 +13,16 @@ export const LandingNavbar = () => {
           <div className="w-8 h-8 rounded-lg bg-orange-500/15 border border-orange-500/20 flex items-center justify-center">
             <FaFire className="text-orange-400 text-xs" />
           </div>
-          <span className="font-bold text-[#2a1810] text-base" style={{ fontFamily: "Georgia, serif" }}>
+          <span className="font-bold text-[#2a1810] text-base">
             Brasas OS
           </span>
         </div>
 
         {/* Center nav */}
-        <div className="hidden md:flex items-center gap-6 text-sm text-white/35">
+        <div className="hidden md:flex items-center gap-6 text-sm text-white/72">
           {["Funcionalidades", "Por qué Brasas OS", "Precios"].map(item => (
             <button key={item}
-              className="hover:text-white/70 transition-colors">
+              className="hover:text-white/92 transition-colors">
               {item}
             </button>
           ))}
@@ -31,7 +31,7 @@ export const LandingNavbar = () => {
         {/* Actions */}
         <div className="flex items-center gap-2">
           <button onClick={() => navigate("/login")}
-            className="px-4 py-2 text-sm text-white/50 hover:text-white/80 transition-colors font-medium">
+            className="px-4 py-2 text-sm text-white/82 hover:text-white/95 transition-colors font-medium">
             Iniciar sesión
           </button>
           <button onClick={() => navigate("/register")}

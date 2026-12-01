@@ -62,10 +62,10 @@ export const AnalyticsPage = () => {
               <FaChartLine className="text-xl text-orange-400" />
             </div>
             <div>
-              <h1 className="text-2xl md:text-3xl font-heading font-bold text-[#2a1810]">
+              <h1 className="font-display text-4xl md:text-5xl text-[#2a1810]">
                 Análisis de Rentabilidad
               </h1>
-              <p className="text-sm text-white/40 font-body">Márgenes, costos y productos estrella</p>
+              <p className="text-sm text-white/78 font-body">Márgenes, costos y productos estrella</p>
             </div>
           </div>
           <button
@@ -85,7 +85,7 @@ export const AnalyticsPage = () => {
               className={`px-4 py-2 rounded-xl text-sm font-semibold font-body transition-all ${
                 periodo === p.value
                   ? "bg-orange-600 text-[#fff9ec] shadow-lg shadow-orange-600/20"
-                  : "bg-white/[0.04] text-white/50 border border-white/[0.06] hover:bg-white/[0.07] hover:text-white/70"
+                  : "bg-white/[0.04] text-white/82 border border-white/[0.06] hover:bg-white/[0.07] hover:text-white/92"
               }`}
             >
               {p.label}
@@ -115,7 +115,7 @@ export const AnalyticsPage = () => {
               <h3 className="text-base font-heading font-bold text-[#2a1810] mb-1">
                 Cómo te pagaron
               </h3>
-              <p className="text-xs text-white/40 font-body mb-4">
+              <p className="text-xs text-white/78 font-body mb-4">
                 Total recaudado:{" "}
                 <span className="text-[#2a1810] font-mono font-semibold">
                   {fmt(pagos.total_general)}
@@ -128,12 +128,12 @@ export const AnalyticsPage = () => {
                     <FaMoneyBillWave className="text-emerald-400" />
                   </div>
                   <div>
-                    <p className="text-[10px] text-white/40 font-body">Efectivo</p>
+                    <p className="text-[10px] text-white/78 font-body">Efectivo</p>
                     <p className="text-base font-bold font-number text-emerald-400">
                       {fmt(pagos.total_efectivo)}
                     </p>
                     {pagos.total_general > 0 && (
-                      <p className="text-[10px] text-white/25 font-body">
+                      <p className="text-[10px] text-white/65 font-body">
                         {((pagos.total_efectivo / pagos.total_general) * 100).toFixed(0)}%
                       </p>
                     )}
@@ -145,12 +145,12 @@ export const AnalyticsPage = () => {
                     <MdPayment className="text-blue-400 text-lg" />
                   </div>
                   <div>
-                    <p className="text-[10px] text-white/40 font-body">Transferencia</p>
+                    <p className="text-[10px] text-white/78 font-body">Transferencia</p>
                     <p className="text-base font-bold font-number text-blue-400">
                       {fmt(pagos.total_transferencia)}
                     </p>
                     {pagos.total_general > 0 && (
-                      <p className="text-[10px] text-white/25 font-body">
+                      <p className="text-[10px] text-white/65 font-body">
                         {((pagos.total_transferencia / pagos.total_general) * 100).toFixed(0)}%
                       </p>
                     )}
@@ -166,13 +166,13 @@ export const AnalyticsPage = () => {
               <FaFire className="text-orange-400 text-sm" />
               Lo que más vendiste
             </h3>
-            <p className="text-xs text-white/40 font-body mb-4">
+            <p className="text-xs text-white/78 font-body mb-4">
               Productos con más unidades completadas
             </p>
             {topProductos.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-8 text-center">
                 <p className="text-2xl mb-2">🍖</p>
-                <p className="text-sm text-white/30 font-body">Sin ventas en este período</p>
+                <p className="text-sm text-white/70 font-body">Sin ventas en este período</p>
               </div>
             ) : (
               <div className="space-y-2">
@@ -181,7 +181,7 @@ export const AnalyticsPage = () => {
                   const pct = (p.cantidad_vendida / maxCantidad) * 100;
                   return (
                     <div key={p.id || i} className="flex items-center gap-3">
-                      <span className="text-xs font-number text-white/20 w-4 shrink-0">{i + 1}</span>
+                      <span className="text-xs font-number text-white/60 w-4 shrink-0">{i + 1}</span>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between mb-1">
                           <span className="text-xs text-[#2a1810] font-body truncate">{p.nombre}</span>
@@ -189,7 +189,7 @@ export const AnalyticsPage = () => {
                             <span className="text-xs font-number text-orange-400 font-semibold">
                               ×{p.cantidad_vendida}
                             </span>
-                            <span className="text-[10px] text-white/25 font-number">
+                            <span className="text-[10px] text-white/65 font-number">
                               {fmt(p.total_generado)}
                             </span>
                           </div>
@@ -234,13 +234,13 @@ export const AnalyticsPage = () => {
                     <FaPercentage className="text-orange-400 text-sm" />
                     Margen por producto
                   </h3>
-                  <p className="text-xs text-white/35 font-body mt-1">
+                  <p className="text-xs text-white/72 font-body mt-1">
                     Margen = (precio − costo de producción) ÷ precio × 100
                   </p>
                 </div>
                 {productos.length === 0 ? (
                   <div className="p-8 text-center">
-                    <p className="text-white/30 font-body text-sm">No hay productos en el menú</p>
+                    <p className="text-white/70 font-body text-sm">No hay productos en el menú</p>
                     <button
                       onClick={() => navigate("/menu")}
                       className="mt-3 text-orange-400 text-sm font-medium font-body hover:underline"

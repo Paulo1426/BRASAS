@@ -13,14 +13,14 @@ export const Differentiator = () => {
           <div className="w-16 h-16 rounded-full bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mx-auto mb-6">
             <FiPieChart className="text-3xl text-orange-400" />
           </div>
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-[#2a1810] mb-6">
+          <h2 className="font-display text-5xl md:text-6xl text-[#2a1810] mb-6">
             No es un sistema de pedidos. <br />
             <span className="text-orange-400">Es tu director financiero digital.</span>
           </h2>
-          <p className="text-lg text-white/50 font-body max-w-2xl mx-auto mb-10 leading-relaxed">
+          <p className="text-lg text-white/82 font-body max-w-2xl mx-auto mb-10 leading-relaxed">
             La mayoría del software para restaurantes se enfoca en tomar pedidos rápido.
             Brasas OS se enfoca en una pregunta más importante:{" "}
-            <strong className="text-white/70">¿estás ganando o perdiendo plata con cada plato que vendés?</strong>
+            <strong className="text-white/92">¿estás ganando o perdiendo plata con cada plato que vendés?</strong>
           </p>
           <button
             onClick={() => navigate("/register")}

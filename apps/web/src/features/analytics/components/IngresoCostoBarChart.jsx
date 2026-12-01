@@ -19,7 +19,7 @@ const TooltipCustom = ({ active, payload, label, data }) => {
 
   return (
     <div className="bg-[#d8c9a8] border border-white/10 rounded-xl p-3 text-xs font-body space-y-1 min-w-[160px]">
-      <p className="text-[#2a1810] font-semibold">{label} {!esReal && <span className="text-white/30">(estimado)</span>}</p>
+      <p className="text-[#2a1810] font-semibold">{label} {!esReal && <span className="text-white/70">(estimado)</span>}</p>
       <p className="text-emerald-400">Vendido: {fmt(ingresos)}</p>
       <p className="text-red-400">Costos: {fmt(costos)}</p>
       <p className={`pt-1 border-t border-white/10 font-semibold ${ganancia >= 0 ? "text-emerald-300" : "text-red-300"}`}>
@@ -43,7 +43,7 @@ export const IngresoCostoBarChart = ({ meses = [] }) => {
       <h3 className="text-base font-heading font-bold text-[#2a1810] mb-0.5">
         Vendido vs Costos
       </h3>
-      <p className="text-xs text-white/40 font-body mb-4">
+      <p className="text-xs text-white/78 font-body mb-4">
         {mesesReales.length === 0
           ? "Sin datos reales aún — aparecerán cuando completes pedidos"
           : "Verde = lo que cobrás · Rojo = lo que te cuesta producir · Diferencia = ganancia"}
@@ -52,17 +52,17 @@ export const IngresoCostoBarChart = ({ meses = [] }) => {
       {mesesReales.length === 0 ? (
         <div className="h-[260px] flex flex-col items-center justify-center text-center">
           <p className="text-3xl mb-2">💰</p>
-          <p className="text-sm text-white/30 font-body">Completá pedidos para<br />ver la comparación</p>
+          <p className="text-sm text-white/70 font-body">Completá pedidos para<br />ver la comparación</p>
         </div>
       ) : (
         <ResponsiveContainer width="100%" height={260}>
           <BarChart data={data} margin={{ top: 5, right: 8, left: 0, bottom: 5 }} barCategoryGap="30%">
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-            <XAxis dataKey="nombre" tick={{ fill: "rgba(255,255,255,0.35)", fontSize: 11 }} axisLine={false} tickLine={false} />
-            <YAxis tickFormatter={fmt} tick={{ fill: "rgba(255,255,255,0.35)", fontSize: 10 }} axisLine={false} tickLine={false} width={72} />
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(42,24,16,0.12)" />
+            <XAxis dataKey="nombre" tick={{ fill: "rgba(42,24,16,0.85)", fontSize: 11 }} axisLine={false} tickLine={false} />
+            <YAxis tickFormatter={fmt} tick={{ fill: "rgba(42,24,16,0.85)", fontSize: 10 }} axisLine={false} tickLine={false} width={72} />
             <Tooltip content={<TooltipCustom data={data} />} />
             <Legend formatter={(v) => (
-              <span style={{ color: "rgba(255,255,255,0.5)", fontSize: 11 }}>
+              <span style={{ color: "rgba(42,24,16,0.9)", fontSize: 11 }}>
                 {v === "Vendido" ? "✓ Vendido" : "Costos producción"}
               </span>
             )} />

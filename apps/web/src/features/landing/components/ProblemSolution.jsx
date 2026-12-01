@@ -22,10 +22,10 @@ export const ProblemSolution = () => (
           <span className="text-xs font-medium text-red-400/80 bg-red-500/10 px-3 py-1 rounded-full font-body">
             El problema
           </span>
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-[#2a1810] mt-4 mb-6">
+          <h2 className="font-display text-5xl md:text-6xl text-[#2a1810] mt-4 mb-6">
             El 60% de los restaurantes no sabe cuál es su margen real por plato
           </h2>
-          <p className="text-white/50 font-body leading-relaxed mb-6">
+          <p className="text-white/82 font-body leading-relaxed mb-6">
             Comprás carne, insumos, pagás personal, y al final del mes no sabés
             exactamente qué rindió y qué no. Sin datos concretos, cada decisión es
             una apuesta.
@@ -34,7 +34,7 @@ export const ProblemSolution = () => (
             {problems.map((item, i) => (
               <div key={i} className="flex items-start gap-3">
                 <FaExclamationTriangle className="text-red-400/60 text-xs mt-1 shrink-0" />
-                <span className="text-sm text-white/40 font-body">{item}</span>
+                <span className="text-sm text-white/78 font-body">{item}</span>
               </div>
             ))}
           </div>
@@ -54,7 +54,7 @@ export const ProblemSolution = () => (
                   <FaCheckCircle className="text-emerald-400/80 text-sm mt-0.5 shrink-0" />
                   <div>
                     <p className="text-sm font-medium text-[#2a1810] font-body">{item.label}</p>
-                    <p className="text-xs text-white/40 font-body">{item.desc}</p>
+                    <p className="text-xs text-white/78 font-body">{item.desc}</p>
                   </div>
                 </div>
               ))}

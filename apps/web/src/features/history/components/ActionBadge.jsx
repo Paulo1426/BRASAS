@@ -4,11 +4,11 @@ const ACCION_STYLES = {
   ELIMINAR:  { bg: "bg-red-500/15",     text: "text-red-400",     border: "border-red-500/20"     },
   COMPLETAR: { bg: "bg-blue-500/15",    text: "text-blue-400",    border: "border-blue-500/20"    },
   CANCELAR:  { bg: "bg-red-500/10",     text: "text-red-300",     border: "border-red-500/15"     },
-  LOGIN:     { bg: "bg-white/[0.06]",   text: "text-white/50",    border: "border-white/[0.08]"   },
-  LOGOUT:    { bg: "bg-white/[0.06]",   text: "text-white/50",    border: "border-white/[0.08]"   },
+  LOGIN:     { bg: "bg-white/[0.06]",   text: "text-white/82",    border: "border-white/[0.08]"   },
+  LOGOUT:    { bg: "bg-white/[0.06]",   text: "text-white/82",    border: "border-white/[0.08]"   },
 };
 
-const DEFAULT = { bg: "bg-white/[0.06]", text: "text-white/40", border: "border-white/[0.06]" };
+const DEFAULT = { bg: "bg-white/[0.06]", text: "text-white/78", border: "border-white/[0.06]" };
 
 export const ActionBadge = ({ tipo }) => {
   const s = ACCION_STYLES[tipo] || DEFAULT;

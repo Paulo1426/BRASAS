@@ -52,10 +52,10 @@ export const OrdersPage = () => {
               <FaShoppingCart className="text-xl text-orange-400" />
             </div>
             <div>
-              <h1 className="text-2xl md:text-3xl font-heading font-bold text-[#2a1810]">
+              <h1 className="font-display text-4xl md:text-5xl text-[#2a1810]">
                 {isAdminOrJefe ? "Pedidos" : "Mis Pedidos"}
               </h1>
-              <p className="text-sm text-white/40 font-body">
+              <p className="text-sm text-white/78 font-body">
                 {isAdminOrJefe ? "Gestión de todos los pedidos" : "Tus pedidos registrados"}
               </p>
             </div>
@@ -84,11 +84,11 @@ export const OrdersPage = () => {
           </div>
         ) : filtered.length === 0 ? (
           <div className="glass rounded-2xl p-16 text-center">
-            <FaBox className="text-5xl text-white/10 mx-auto mb-4" />
-            <p className="text-white/40 font-body text-lg">
+            <FaBox className="text-5xl text-white/40 mx-auto mb-4" />
+            <p className="text-white/78 font-body text-lg">
               {search || estadoFilter ? "No se encontraron pedidos" : "No hay pedidos registrados"}
             </p>
-            <p className="text-white/20 text-sm font-body mt-1">Crea un nuevo pedido para comenzar</p>
+            <p className="text-white/60 text-sm font-body mt-1">Crea un nuevo pedido para comenzar</p>
           </div>
         ) : (
           <div className="grid md:grid-cols-2 gap-4 animate-fade-in-up opacity-0 stagger-2">

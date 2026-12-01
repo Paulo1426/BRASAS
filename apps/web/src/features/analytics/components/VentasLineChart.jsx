@@ -21,7 +21,7 @@ const TooltipCustom = ({ active, payload, label }) => {
         </p>
       ))}
       {!esReal && (
-        <p className="text-white/25 pt-1 border-t border-white/10">Proyección basada en tu historial</p>
+        <p className="text-white/65 pt-1 border-t border-white/10">Proyección basada en tu historial</p>
       )}
     </div>
   );
@@ -46,7 +46,7 @@ export const VentasLineChart = ({ meses = [] }) => {
       <h3 className="text-base font-heading font-bold text-[#2a1810] mb-0.5">
         Ventas por mes
       </h3>
-      <p className="text-xs text-white/40 font-body mb-4">
+      <p className="text-xs text-white/78 font-body mb-4">
         {mesesReales.length === 0
           ? "Aún no hay ventas registradas — el gráfico mostrará datos al completar pedidos"
           : `${mesesReales.length} mes${mesesReales.length > 1 ? "es" : ""} con ventas reales · línea punteada = estimación`}
@@ -55,7 +55,7 @@ export const VentasLineChart = ({ meses = [] }) => {
       {mesesReales.length === 0 ? (
         <div className="h-[260px] flex flex-col items-center justify-center text-center">
           <p className="text-3xl mb-2">📊</p>
-          <p className="text-sm text-white/30 font-body">Completá tu primer pedido<br />para ver el gráfico</p>
+          <p className="text-sm text-white/70 font-body">Completá tu primer pedido<br />para ver el gráfico</p>
         </div>
       ) : (
         <ResponsiveContainer width="100%" height={260}>
@@ -71,12 +71,12 @@ export const VentasLineChart = ({ meses = [] }) => {
               </linearGradient>
             </defs>
 
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-            <XAxis dataKey="nombre" tick={{ fill: "rgba(255,255,255,0.35)", fontSize: 11 }} axisLine={false} tickLine={false} />
-            <YAxis tickFormatter={fmt} tick={{ fill: "rgba(255,255,255,0.35)", fontSize: 10 }} axisLine={false} tickLine={false} width={72} />
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(42,24,16,0.12)" />
+            <XAxis dataKey="nombre" tick={{ fill: "rgba(42,24,16,0.85)", fontSize: 11 }} axisLine={false} tickLine={false} />
+            <YAxis tickFormatter={fmt} tick={{ fill: "rgba(42,24,16,0.85)", fontSize: 10 }} axisLine={false} tickLine={false} width={72} />
             <Tooltip content={<TooltipCustom />} />
             <Legend formatter={(v) => (
-              <span style={{ color: "rgba(255,255,255,0.5)", fontSize: 11 }}>
+              <span style={{ color: "rgba(42,24,16,0.9)", fontSize: 11 }}>
                 {v === "real" ? "✓ Real" : "~ Estimado"}
               </span>
             )} />
@@ -84,9 +84,9 @@ export const VentasLineChart = ({ meses = [] }) => {
             {primerProy && (
               <ReferenceLine
                 x={primerProy.nombre}
-                stroke="rgba(255,255,255,0.12)"
+                stroke="rgba(42,24,16,0.3)"
                 strokeDasharray="4 4"
-                label={{ value: "Proyección →", fill: "rgba(255,255,255,0.25)", fontSize: 9, position: "insideTopRight" }}
+                label={{ value: "Proyección →", fill: "rgba(42,24,16,0.75)", fontSize: 9, position: "insideTopRight" }}
               />
             )}
 

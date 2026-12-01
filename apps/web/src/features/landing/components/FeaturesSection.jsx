@@ -62,11 +62,10 @@ export const FeaturesSection = () => (
         <span className="text-xs font-semibold text-orange-400 bg-orange-500/10 border border-orange-500/20 px-3 py-1 rounded-full">
           Funcionalidades
         </span>
-        <h2 className="text-4xl md:text-5xl font-bold text-[#2a1810] mt-5 mb-4"
-          style={{ fontFamily: "Georgia, serif" }}>
+        <h2 className="font-display text-5xl md:text-6xl text-[#2a1810] mt-5 mb-4">
           Todo lo que necesita tu restaurante
         </h2>
-        <p className="text-white/40 text-base max-w-xl mx-auto leading-relaxed">
+        <p className="text-white/78 text-base max-w-xl mx-auto leading-relaxed">
           Desde el primer pedido hasta el cierre del día — Brasas OS cubre cada parte de la operación.
         </p>
       </div>
@@ -86,11 +85,10 @@ export const FeaturesSection = () => (
                   {feat.tag}
                 </span>
               </div>
-              <h3 className="text-base font-semibold text-[#2a1810] mb-2"
-                style={{ fontFamily: "Georgia, serif" }}>
+              <h3 className="text-base font-semibold text-[#2a1810] mb-2">
                 {feat.title}
               </h3>
-              <p className="text-sm text-white/35 leading-relaxed">{feat.desc}</p>
+              <p className="text-sm text-white/72 leading-relaxed">{feat.desc}</p>
             </div>
           );
         })}

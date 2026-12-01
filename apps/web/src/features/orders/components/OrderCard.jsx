@@ -66,13 +66,13 @@ export const OrderCard = ({ order, onStatusChange, onCancel }) => {
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center">
-              <FaBox className="text-white/30 text-sm" />
+              <FaBox className="text-white/70 text-sm" />
             </div>
             <div>
               <p className="text-[#2a1810] font-medium text-sm">
                 Pedido <span className="font-mono text-orange-400">#{order.id?.slice(0, 8)}</span>
               </p>
-              <p className="text-xs text-white/30 mt-0.5">
+              <p className="text-xs text-white/70 mt-0.5">
                 {order.created_at && new Date(order.created_at).toLocaleString("es-CO", {
                   day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"
                 })}
@@ -87,8 +87,8 @@ export const OrderCard = ({ order, onStatusChange, onCancel }) => {
           <div className="space-y-1.5 mb-4">
             {order.items.map((item, idx) => (
               <div key={idx} className="flex justify-between text-sm">
-                <span className="text-white/60">{item.producto_nombre || getItemName(item.producto_id)}</span>
-                <span className="text-white/35 font-mono">×{item.cantidad}</span>
+                <span className="text-white/88">{item.producto_nombre || getItemName(item.producto_id)}</span>
+                <span className="text-white/72 font-mono">×{item.cantidad}</span>
               </div>
             ))}
           </div>
@@ -97,20 +97,20 @@ export const OrderCard = ({ order, onStatusChange, onCancel }) => {
         {/* Financiero */}
         <div className="space-y-1.5 pt-4 border-t border-white/[0.04]">
           <div className="flex justify-between text-sm">
-            <span className="text-white/40">Total venta</span>
+            <span className="text-white/78">Total venta</span>
             <span className="font-mono font-bold text-lg text-[#2a1810]">
               ${order.total?.toLocaleString("es-CO") || "0"}
             </span>
           </div>
           {totalCost > 0 && (
             <div className="flex justify-between text-xs">
-              <span className="text-white/30">Costo estimado</span>
-              <span className="font-mono text-white/40">${Math.round(totalCost).toLocaleString("es-CO")}</span>
+              <span className="text-white/70">Costo estimado</span>
+              <span className="font-mono text-white/78">${Math.round(totalCost).toLocaleString("es-CO")}</span>
             </div>
           )}
           {totalCost > 0 && (
             <div className="flex justify-between text-sm pt-1 border-t border-white/[0.04]">
-              <span className="text-white/40">Margen estimado</span>
+              <span className="text-white/78">Margen estimado</span>
               <span className={`font-mono font-medium ${margen > 0 ? "text-emerald-400" : "text-red-400"}`}>
                 ${Math.round(margen).toLocaleString("es-CO")} ({margenPct.toFixed(0)}%)
               </span>
@@ -124,7 +124,7 @@ export const OrderCard = ({ order, onStatusChange, onCancel }) => {
             <PagoInfo.icon className="text-sm shrink-0" />
             <span className="font-medium">{PagoInfo.label}</span>
             {pagoEfectivo.metodo === "ambos" && (
-              <span className="text-white/30 ml-1 font-mono">
+              <span className="text-white/70 ml-1 font-mono">
                 Ef: ${Number(pagoEfectivo.efectivo).toLocaleString("es-CO")} · Tr: ${Number(pagoEfectivo.transferencia).toLocaleString("es-CO")}
               </span>
             )}
@@ -133,8 +133,8 @@ export const OrderCard = ({ order, onStatusChange, onCancel }) => {
 
         {/* Empleado */}
         {order.empleado_nombre && (
-          <p className="text-xs text-white/25 mt-3 pt-3 border-t border-white/[0.04]">
-            <span className="text-white/35">Por: </span>{order.empleado_nombre}
+          <p className="text-xs text-white/65 mt-3 pt-3 border-t border-white/[0.04]">
+            <span className="text-white/72">Por: </span>{order.empleado_nombre}
           </p>
         )}
 

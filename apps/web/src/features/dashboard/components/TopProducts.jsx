@@ -13,15 +13,10 @@ export const TopProducts = ({ products }) => {
         {products.map((prod, i) => (
           <div key={i} className="flex items-center justify-between py-2 px-3 rounded-xl bg-white/[0.02]">
             <div className="flex items-center gap-3">
-              <span className="text-xs font-number text-white/30 w-5">{i + 1}</span>
+              <span className="text-xs font-number text-white/70 w-5">{i + 1}</span>
               <span className="text-sm text-[#2a1810] font-body">{prod.nombre}</span>
             </div>
-            <div className="flex items-center gap-4">
-              <span className="text-xs text-white/40 font-number">${prod.precio_venta?.toLocaleString()}</span>
-              <span className="text-xs font-number font-medium text-emerald-400">
-                +${(prod.precio_venta - (prod.costo_produccion || 0)).toLocaleString()}
-              </span>
-            </div>
+            <span className="text-xs font-number font-medium text-emerald-400">{prod.ventas ?? 0} vendidos</span>
           </div>
         ))}
       </div>

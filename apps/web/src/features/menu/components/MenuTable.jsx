@@ -6,13 +6,13 @@ export const MenuTable = ({ items, readOnly = false, onEdit, onDelete, onDuplica
       <table className="w-full">
         <thead>
           <tr className="border-b border-white/[0.06]">
-            <th className="text-left px-6 py-4 text-xs font-medium text-white/30 font-body uppercase tracking-wider">Producto</th>
-            <th className="text-left px-6 py-4 text-xs font-medium text-white/30 font-body uppercase tracking-wider">Categoría</th>
-            <th className="text-right px-6 py-4 text-xs font-medium text-white/30 font-body uppercase tracking-wider">Precio Venta</th>
+            <th className="text-left px-6 py-4 text-xs font-medium text-white/70 font-body uppercase tracking-wider">Producto</th>
+            <th className="text-left px-6 py-4 text-xs font-medium text-white/70 font-body uppercase tracking-wider">Categoría</th>
+            <th className="text-right px-6 py-4 text-xs font-medium text-white/70 font-body uppercase tracking-wider">Precio Venta</th>
             {!readOnly && (<>
-              <th className="text-right px-6 py-4 text-xs font-medium text-white/30 font-body uppercase tracking-wider">Costo Prod.</th>
-              <th className="text-right px-6 py-4 text-xs font-medium text-white/30 font-body uppercase tracking-wider">Margen</th>
-              <th className="text-right px-6 py-4 text-xs font-medium text-white/30 font-body uppercase tracking-wider">%</th>
+              <th className="text-right px-6 py-4 text-xs font-medium text-white/70 font-body uppercase tracking-wider">Costo Prod.</th>
+              <th className="text-right px-6 py-4 text-xs font-medium text-white/70 font-body uppercase tracking-wider">Margen</th>
+              <th className="text-right px-6 py-4 text-xs font-medium text-white/70 font-body uppercase tracking-wider">%</th>
               <th className="text-right px-6 py-4 w-24"></th>
             </>)}
           </tr>
@@ -31,7 +31,7 @@ export const MenuTable = ({ items, readOnly = false, onEdit, onDelete, onDuplica
                 </td>
                 <td className="px-6 py-4">
                   {item.categoria && (
-                    <span className="text-xs text-white/30 bg-white/[0.04] px-2 py-1 rounded-full font-body">{item.categoria}</span>
+                    <span className="text-xs text-white/70 bg-white/[0.04] px-2 py-1 rounded-full font-body">{item.categoria}</span>
                   )}
                 </td>
                 <td className="px-6 py-4 text-right">
@@ -39,7 +39,7 @@ export const MenuTable = ({ items, readOnly = false, onEdit, onDelete, onDuplica
                 </td>
                 {!readOnly && (<>
                 <td className="px-6 py-4 text-right">
-                  <span className="text-sm font-number text-white/50">
+                  <span className="text-sm font-number text-white/82">
                     {item.costo_produccion != null ? `$${item.costo_produccion.toLocaleString()}` : "—"}
                   </span>
                 </td>
@@ -56,13 +56,13 @@ export const MenuTable = ({ items, readOnly = false, onEdit, onDelete, onDuplica
                 <td className="px-6 py-4 text-right">
                   <div className="flex items-center justify-end gap-1">
                     <button onClick={() => onDuplicate(item)} title="Duplicar producto"
-                      className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-orange-400 hover:bg-orange-500/10 transition-all">
+                      className="w-8 h-8 rounded-lg flex items-center justify-center text-white/70 hover:text-orange-400 hover:bg-orange-500/10 transition-all">
                       <FaCopy className="text-xs" />
                     </button>
-                    <button onClick={() => onEdit(item)} className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-white hover:bg-white/[0.06] transition-all">
+                    <button onClick={() => onEdit(item)} className="w-8 h-8 rounded-lg flex items-center justify-center text-white/70 hover:text-white hover:bg-white/[0.06] transition-all">
                       <FaEdit className="text-xs" />
                     </button>
-                    <button onClick={() => onDelete(item.id)} className="w-8 h-8 rounded-lg flex items-center justify-center text-white/30 hover:text-red-400 hover:bg-red-500/10 transition-all">
+                    <button onClick={() => onDelete(item.id)} className="w-8 h-8 rounded-lg flex items-center justify-center text-white/70 hover:text-red-400 hover:bg-red-500/10 transition-all">
                       <FaTimes className="text-xs" />
                     </button>
                   </div>

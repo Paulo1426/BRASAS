@@ -7,22 +7,22 @@ import { useAuthStore } from "../stores/useAuthStore";
 /* ---------- Field ---------- */
 const Field = ({ label, hint, children }) => (
   <div className="space-y-1.5">
-    <label className="block text-xs font-medium tracking-wider uppercase text-white/40">
+    <label className="block text-xs font-medium tracking-wider uppercase text-white/78">
       {label}
     </label>
     {children}
-    {hint && <p className="text-[11px] text-white/25">{hint}</p>}
+    {hint && <p className="text-[11px] text-white/65">{hint}</p>}
   </div>
 );
 
 /* ---------- Input ---------- */
 const Input = ({ icon: Icon, type = "text", ...props }) => (
   <div className="relative">
-    {Icon && <Icon className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20 text-sm pointer-events-none" />}
+    {Icon && <Icon className="absolute left-4 top-1/2 -translate-y-1/2 text-white/60 text-sm pointer-events-none" />}
     <input
       type={type}
       {...props}
-      className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl py-3 text-sm text-[#2a1810] placeholder:text-white/20 outline-none focus:border-orange-500/40 focus:bg-orange-500/[0.03] focus:ring-1 focus:ring-orange-500/20 transition-all duration-200"
+      className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl py-3 text-sm text-[#2a1810] placeholder:text-white/60 outline-none focus:border-orange-500/40 focus:bg-orange-500/[0.03] focus:ring-1 focus:ring-orange-500/20 transition-all duration-200"
       style={{ paddingLeft: Icon ? "2.75rem" : "1rem", paddingRight: "1rem" }}
     />
   </div>
@@ -37,10 +37,10 @@ const PasswordInput = ({ label, ...props }) => {
         <input
           type={show ? "text" : "password"}
           {...props}
-          className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl pl-4 pr-12 py-3 text-sm text-[#2a1810] placeholder:text-white/20 outline-none focus:border-orange-500/40 focus:bg-orange-500/[0.03] focus:ring-1 focus:ring-orange-500/20 transition-all duration-200"
+          className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl pl-4 pr-12 py-3 text-sm text-[#2a1810] placeholder:text-white/60 outline-none focus:border-orange-500/40 focus:bg-orange-500/[0.03] focus:ring-1 focus:ring-orange-500/20 transition-all duration-200"
         />
         <button type="button" onClick={() => setShow(!show)}
-          className="absolute right-4 top-1/2 -translate-y-1/2 text-white/25 hover:text-white/60 transition-colors">
+          className="absolute right-4 top-1/2 -translate-y-1/2 text-white/65 hover:text-white/88 transition-colors">
           {show ? <FaEyeSlash className="text-sm" /> : <FaEye className="text-sm" />}
         </button>
       </div>
@@ -82,7 +82,7 @@ export const RegisterPage = () => {
   const switchTipo = (t) => { setTipo(t); clearError(); setValidationError(""); setCodigo(""); };
 
   return (
-    <div className="min-h-screen bg-[#dccfb1] flex items-stretch">
+    <div className="min-h-screen flex items-stretch">
       {/* ── Brand panel ── */}
       <div className="hidden lg:flex lg:w-[42%] relative flex-col justify-between p-14 overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1200&auto=format&fit=crop')] bg-cover bg-center opacity-25" />
@@ -97,7 +97,7 @@ export const RegisterPage = () => {
             <div className="w-9 h-9 bg-orange-500/20 border border-orange-500/30 rounded-xl flex items-center justify-center">
               <FaFire className="text-orange-400 text-sm" />
             </div>
-            <span className="text-white/60 text-sm font-medium tracking-wide">Brasas OS</span>
+            <span className="text-white/88 text-sm font-medium tracking-wide">Brasas OS</span>
           </button>
         </div>
 
@@ -105,22 +105,22 @@ export const RegisterPage = () => {
           {tipo === "jefe" ? (
             <>
               <p className="text-xs font-medium tracking-[0.2em] uppercase text-orange-400/70 mb-4">Para dueños de restaurante</p>
-              <h2 className="text-4xl font-bold text-white leading-tight mb-5" style={{ fontFamily: "Georgia, serif" }}>
+              <h2 className="font-display text-5xl text-white mb-5">
                 Tu local,<br />
                 <span className="text-orange-400">tu control.</span>
               </h2>
-              <p className="text-white/40 text-sm leading-relaxed max-w-xs">
+              <p className="text-white/78 text-sm leading-relaxed max-w-xs">
                 Creá tu espacio en segundos. Gestioná menú, inventario y pedidos desde un solo lugar.
               </p>
             </>
           ) : (
             <>
               <p className="text-xs font-medium tracking-[0.2em] uppercase text-orange-400/70 mb-4">Para empleados</p>
-              <h2 className="text-4xl font-bold text-white leading-tight mb-5" style={{ fontFamily: "Georgia, serif" }}>
+              <h2 className="font-display text-5xl text-white mb-5">
                 Unite al<br />
                 <span className="text-orange-400">equipo.</span>
               </h2>
-              <p className="text-white/40 text-sm leading-relaxed max-w-xs">
+              <p className="text-white/78 text-sm leading-relaxed max-w-xs">
                 Tu jefe te compartió un código de 6 dígitos. Ingresalo para unirte a su local automáticamente.
               </p>
             </>
@@ -128,23 +128,23 @@ export const RegisterPage = () => {
         </div>
 
         <div className="relative z-10">
-          <p className="text-xs text-white/20">© {new Date().getFullYear()} Brasas OS</p>
+          <p className="text-xs text-white/60">© {new Date().getFullYear()} Brasas OS</p>
         </div>
       </div>
 
       {/* ── Form panel ── */}
       <div className="flex-1 flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-16 relative">
-        <div className="absolute inset-0 bg-[#e6d9bd]" />
+        <div className="absolute inset-0" />
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-orange-600/[0.04] rounded-full blur-[120px] pointer-events-none" />
 
         <div className="relative z-10 w-full max-w-sm mx-auto">
 
           {/* Header */}
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-[#2a1810] mb-1" style={{ fontFamily: "Georgia, serif" }}>
+            <h1 className="font-display text-4xl text-[#2a1810] mb-1">
               Crear cuenta
             </h1>
-            <p className="text-sm text-white/30">¿Cómo querés unirte?</p>
+            <p className="text-sm text-white/70">¿Cómo querés unirte?</p>
           </div>
 
           {/* Role toggle */}
@@ -157,7 +157,7 @@ export const RegisterPage = () => {
                 className={`flex flex-col items-center gap-1 py-3.5 px-3 rounded-xl text-center transition-all duration-300 ${
                   tipo === key
                     ? "bg-orange-500/15 border border-orange-500/30 text-orange-300"
-                    : "text-white/30 hover:text-white/50 border border-transparent"
+                    : "text-white/70 hover:text-white/82 border border-transparent"
                 }`}>
                 <Icon className="text-lg mb-0.5" />
                 <span className="text-xs font-semibold">{label}</span>
@@ -197,7 +197,7 @@ export const RegisterPage = () => {
                   placeholder="000000"
                   value={codigo}
                   onChange={e => setCodigo(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                  className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-sm text-[#2a1810] placeholder:text-white/20 outline-none focus:border-orange-500/40 focus:ring-1 focus:ring-orange-500/20 transition-all duration-200 tracking-[0.3em] text-center font-mono"
+                  className="w-full bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3 text-sm text-[#2a1810] placeholder:text-white/60 outline-none focus:border-orange-500/40 focus:ring-1 focus:ring-orange-500/20 transition-all duration-200 tracking-[0.3em] text-center font-mono"
                 />
               </Field>
             )}
@@ -212,7 +212,7 @@ export const RegisterPage = () => {
             </button>
           </form>
 
-          <p className="mt-6 text-center text-xs text-white/30">
+          <p className="mt-6 text-center text-xs text-white/70">
             ¿Ya tenés cuenta?{" "}
             <Link to="/login" className="text-orange-400 hover:text-orange-300 font-semibold transition-colors">
               Iniciar sesión

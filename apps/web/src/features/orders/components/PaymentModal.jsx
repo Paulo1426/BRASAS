@@ -62,20 +62,20 @@ export const PaymentModal = ({ isOpen, onClose, onConfirm, total = 0 }) => {
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={handleClose} />
 
-      <div className="relative bg-[#dccfb1] border border-white/[0.08] rounded-2xl w-full max-w-sm shadow-2xl shadow-black/60 animate-fade-in-up">
+      <div className="glass denso rounded-2xl w-full max-w-sm shadow-2xl shadow-black/60 animate-fade-in-up">
 
         {/* Header */}
         <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-white/[0.06]">
           <div>
-            <h2 className="text-base font-bold text-[#2a1810]" style={{ fontFamily: "Georgia, serif" }}>
+            <h2 className="text-base font-bold text-[#2a1810]">
               Método de pago
             </h2>
-            <p className="text-xs text-white/30 mt-0.5">
+            <p className="text-xs text-white/70 mt-0.5">
               Total: <span className="text-orange-400 font-mono font-bold">${fmt(total)}</span>
             </p>
           </div>
           <button onClick={handleClose}
-            className="w-8 h-8 rounded-xl flex items-center justify-center text-white/25 hover:text-white/70 hover:bg-white/[0.06] transition-all">
+            className="w-8 h-8 rounded-xl flex items-center justify-center text-white/65 hover:text-white/92 hover:bg-white/[0.06] transition-all">
             <FaTimes className="text-sm" />
           </button>
         </div>
@@ -87,7 +87,7 @@ export const PaymentModal = ({ isOpen, onClose, onConfirm, total = 0 }) => {
             {METODOS.map(({ key, label, icon: Icon, color, desc }) => (
               <button key={key} type="button" onClick={() => setMetodo(key)}
                 className={`w-full flex items-center gap-4 px-4 py-3.5 rounded-xl border-2 transition-all duration-150 text-left
-                  ${metodo === key ? color : "border-white/[0.07] bg-white/[0.02] text-white/40 hover:border-white/[0.12] hover:text-white/60"}`}>
+                  ${metodo === key ? color : "border-white/[0.07] bg-white/[0.02] text-white/78 hover:border-white/[0.12] hover:text-white/88"}`}>
                 <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                   metodo === key ? "bg-current/10" : "bg-white/[0.04]"
                 }`}>
@@ -107,7 +107,7 @@ export const PaymentModal = ({ isOpen, onClose, onConfirm, total = 0 }) => {
           {/* Split payment inputs */}
           {metodo === "ambos" && (
             <div className="pt-2 space-y-3 border-t border-white/[0.06]">
-              <p className="text-xs text-white/35 uppercase tracking-wider font-medium">Detalle del pago</p>
+              <p className="text-xs text-white/72 uppercase tracking-wider font-medium">Detalle del pago</p>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
@@ -115,13 +115,13 @@ export const PaymentModal = ({ isOpen, onClose, onConfirm, total = 0 }) => {
                     Efectivo
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-white/30">$</span>
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-white/70">$</span>
                     <input
                       type="number" min="0" step="100"
                       value={efectivo}
                       onChange={e => setEfectivo(e.target.value)}
                       placeholder="0"
-                      className="w-full bg-white/[0.04] border border-emerald-500/20 rounded-xl pl-7 pr-3 py-2.5 text-sm text-[#2a1810] placeholder:text-white/20 outline-none focus:border-emerald-500/40 font-mono transition-all"
+                      className="w-full bg-white/[0.04] border border-emerald-500/20 rounded-xl pl-7 pr-3 py-2.5 text-sm text-[#2a1810] placeholder:text-white/60 outline-none focus:border-emerald-500/40 font-mono transition-all"
                     />
                   </div>
                 </div>
@@ -131,13 +131,13 @@ export const PaymentModal = ({ isOpen, onClose, onConfirm, total = 0 }) => {
                     Transferencia
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-white/30">$</span>
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-white/70">$</span>
                     <input
                       type="number" min="0" step="100"
                       value={transferencia}
                       onChange={e => setTransferencia(e.target.value)}
                       placeholder="0"
-                      className="w-full bg-white/[0.04] border border-blue-500/20 rounded-xl pl-7 pr-3 py-2.5 text-sm text-[#2a1810] placeholder:text-white/20 outline-none focus:border-blue-500/40 font-mono transition-all"
+                      className="w-full bg-white/[0.04] border border-blue-500/20 rounded-xl pl-7 pr-3 py-2.5 text-sm text-[#2a1810] placeholder:text-white/60 outline-none focus:border-blue-500/40 font-mono transition-all"
                     />
                   </div>
                 </div>
@@ -147,7 +147,7 @@ export const PaymentModal = ({ isOpen, onClose, onConfirm, total = 0 }) => {
               <div className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono transition-all ${
                 Math.abs(diferencia) < 1
                   ? "bg-emerald-500/8 border border-emerald-500/20 text-emerald-400"
-                  : "bg-white/[0.03] border border-white/[0.06] text-white/30"
+                  : "bg-white/[0.03] border border-white/[0.06] text-white/70"
               }`}>
                 <span>Total ingresado</span>
                 <span className="font-bold">${fmt(totalAmbos)}</span>
@@ -166,7 +166,7 @@ export const PaymentModal = ({ isOpen, onClose, onConfirm, total = 0 }) => {
           {/* Actions */}
           <div className="flex gap-3 pt-2">
             <button type="button" onClick={handleClose}
-              className="flex-1 py-2.5 rounded-xl text-sm text-white/40 hover:text-white/70 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] transition-all">
+              className="flex-1 py-2.5 rounded-xl text-sm text-white/78 hover:text-white/92 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] transition-all">
               Cancelar
             </button>
             <button type="button" onClick={handleConfirm} disabled={!canConfirm}

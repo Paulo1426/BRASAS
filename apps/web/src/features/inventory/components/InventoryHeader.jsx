@@ -3,8 +3,8 @@ import { FiPlus } from "react-icons/fi";
 const InventoryHeader = ({ onAdd }) => (
   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 animate-fade-in-up stagger-1 opacity-0">
     <div>
-      <h1 className="text-3xl md:text-4xl font-heading font-bold text-[#2a1810] mb-2">Inventario</h1>
-      <p className="text-white/50 font-body">Control de stock de insumos y suministros</p>
+      <h1 className="font-display text-5xl md:text-6xl text-[#2a1810] mb-2">Inventario</h1>
+      <p className="text-white/82 font-body">Control de stock de insumos y suministros</p>
     </div>
     <button
       onClick={onAdd}

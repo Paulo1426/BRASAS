@@ -86,7 +86,7 @@ export const UsersPage = () => {
   return (
     <div className="p-6 space-y-6">
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-white">Gestión de Usuarios</h1>
+        <h1 className="font-display text-4xl text-white">Gestión de Usuarios</h1>
         <button
           onClick={() => handleOpenModal()}
           className="flex items-center gap-2 px-4 py-2 bg-orange-600 text-[#fff9ec] rounded-lg hover:bg-orange-500 transition-colors"
@@ -109,17 +109,17 @@ export const UsersPage = () => {
           <table className="w-full">
             <thead className="bg-white/5">
               <tr>
-                <th className="p-4 text-left text-white/60 text-sm font-medium">Nombre</th>
-                <th className="p-4 text-left text-white/60 text-sm font-medium">Email</th>
-                <th className="p-4 text-left text-white/60 text-sm font-medium">Rol</th>
-                <th className="p-4 text-left text-white/60 text-sm font-medium">Estado</th>
-                <th className="p-4 text-left text-white/60 text-sm font-medium">Acciones</th>
+                <th className="p-4 text-left text-white/88 text-sm font-medium">Nombre</th>
+                <th className="p-4 text-left text-white/88 text-sm font-medium">Email</th>
+                <th className="p-4 text-left text-white/88 text-sm font-medium">Rol</th>
+                <th className="p-4 text-left text-white/88 text-sm font-medium">Estado</th>
+                <th className="p-4 text-left text-white/88 text-sm font-medium">Acciones</th>
               </tr>
             </thead>
             <tbody>
               {users.length === 0 ? (
                 <tr>
-                  <td colSpan="5" className="p-8 text-center text-white/40">
+                  <td colSpan="5" className="p-8 text-center text-white/78">
                     {isLoading ? "Cargando..." : "No hay usuarios registrados"}
                   </td>
                 </tr>
@@ -127,8 +127,8 @@ export const UsersPage = () => {
                 users.map((user) => (
                   <tr key={user.id} className="border-t border-white/5 hover:bg-white/[0.02] transition-colors">
                     <td className="p-4 text-white">{user.nombre}</td>
-                    <td className="p-4 text-white/70">{user.email}</td>
-                    <td className="p-4 text-white/70">
+                    <td className="p-4 text-white/92">{user.email}</td>
+                    <td className="p-4 text-white/92">
                       <span className="px-2 py-1 bg-orange-500/20 text-orange-400 rounded text-xs">
                         {user.rol_nombre || "EMPLEADO"}
                       </span>
@@ -170,19 +170,19 @@ export const UsersPage = () => {
 
       {showModal && (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
-          <div className="bg-[#e6d9bd] p-6 rounded-xl border border-white/10 w-full max-w-md">
+          <div className="glass denso p-6 rounded-2xl w-full max-w-md">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-xl font-bold text-white">
                 {editingUser ? "Editar Usuario" : "Nuevo Usuario"}
               </h2>
-              <button onClick={handleCloseModal} className="text-white/40 hover:text-white">
+              <button onClick={handleCloseModal} className="text-white/78 hover:text-white">
                 <FaTimes />
               </button>
             </div>
             
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-white/70 text-sm mb-1">Nombre</label>
+                <label className="block text-white/92 text-sm mb-1">Nombre</label>
                 <input
                   type="text"
                   value={formData.nombre}
@@ -193,7 +193,7 @@ export const UsersPage = () => {
               </div>
               
               <div>
-                <label className="block text-white/70 text-sm mb-1">Email</label>
+                <label className="block text-white/92 text-sm mb-1">Email</label>
                 <input
                   type="email"
                   value={formData.email}
@@ -204,7 +204,7 @@ export const UsersPage = () => {
               </div>
               
               <div>
-                <label className="block text-white/70 text-sm mb-1">
+                <label className="block text-white/92 text-sm mb-1">
                   Contraseña {editingUser && "(opcional)"}
                 </label>
                 <input
@@ -217,14 +217,14 @@ export const UsersPage = () => {
               </div>
               
               <div>
-                <label className="block text-white/70 text-sm mb-1">Rol</label>
+                <label className="block text-white/92 text-sm mb-1">Rol</label>
                 <select
                   value={formData.rol_id}
                   onChange={(e) => setFormData({ ...formData, rol_id: parseInt(e.target.value) })}
                   className="w-full p-3 bg-white/5 border border-white/10 rounded-lg text-white focus:border-orange-500/50 focus:outline-none"
                 >
                   {ROLES.map((rol) => (
-                    <option key={rol.value} value={rol.value} className="bg-[#e6d9bd]">
+                    <option key={rol.value} value={rol.value} className="bg-[#dccfb1]">
                       {rol.label}
                     </option>
                   ))}

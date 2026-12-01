@@ -20,10 +20,10 @@ export const QuickActions = () => {
               </div>
               <div>
                 <p className="text-sm font-medium text-[#2a1810] font-body">{a.title}</p>
-                <p className="text-xs text-white/40 font-body mt-0.5">{a.desc}</p>
+                <p className="text-xs text-white/78 font-body mt-0.5">{a.desc}</p>
               </div>
             </div>
-            <FaArrowRight className="text-white/20 group-hover:text-orange-400 group-hover:translate-x-1 transition-all text-sm mt-2" />
+            <FaArrowRight className="text-white/60 group-hover:text-orange-400 group-hover:translate-x-1 transition-all text-sm mt-2" />
           </div>
         </button>
       ))}

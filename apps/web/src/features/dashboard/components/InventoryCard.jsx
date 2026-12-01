@@ -38,8 +38,8 @@ const InventoryCard = ({ inventory }) => {
                 <div className="flex justify-between items-start mb-2.5">
                   <div>
                     <p className="font-medium text-white/90 text-sm font-body">{item.nombre}</p>
-                    <p className="text-xs text-white/40 font-body">
-                      Stock: <span className="font-semibold text-white/60 font-number">
+                    <p className="text-xs text-white/78 font-body">
+                      Stock: <span className="font-semibold text-white/88 font-number">
                         {item.stock_actual} {item.unidad_medida}
                       </span>
                     </p>
@@ -59,7 +59,7 @@ const InventoryCard = ({ inventory }) => {
                   />
                 </div>
 
-                <div className="flex justify-between text-[10px] text-white/30 mt-1.5 font-body">
+                <div className="flex justify-between text-[10px] text-white/70 mt-1.5 font-body">
                   <span className="font-number">Mín: {item.stock_minimo} {item.unidad_medida}</span>
                   {costo > 0 && (
                     <span className="font-number">${costo.toLocaleString('es-CO')}/{item.unidad_medida}</span>
