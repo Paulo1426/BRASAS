@@ -30,6 +30,8 @@ export async function crearDriver({ ancho = 1366, alto = 900 } = {}) {
 export async function evidencia(driver, caso, paso, descripcion = "") {
   const dir = `evidencias/${NAVEGADOR}/${caso}`;
   await fs.mkdir(dir, { recursive: true });
+  // EVID_MS=1200 espera a que termine la animación de entrada antes de la captura
+  if (process.env.EVID_MS) await driver.sleep(Number(process.env.EVID_MS));
   const nombre = `${String(paso).padStart(2, "0")}${descripcion ? "-" + descripcion : ""}.png`;
   await fs.writeFile(`${dir}/${nombre}`, await driver.takeScreenshot(), "base64");
 }

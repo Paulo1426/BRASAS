@@ -9,7 +9,9 @@
     "test:firefox": "cross-env BROWSER=firefox npm test",
     "test:edge": "cross-env BROWSER=edge npm test",
     "test:responsive": "node --test specs/responsive.test.js",
-    "test:modulos": "node --test --test-concurrency=1 specs/modulos.test.js"
+    "test:responsive:pareja": "cross-env RUTAS=/dashboard,/inventory,/historial node --test specs/responsive.test.js",
+    "test:modulos": "node --test --test-concurrency=1 specs/modulos.test.js",
+    "test:pareja": "node --test --test-concurrency=1 specs/modulos-pareja.test.js"
   },
   "devDependencies": {
     "cross-env": "^10.1.0",

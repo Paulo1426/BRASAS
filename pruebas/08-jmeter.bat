@@ -6,6 +6,9 @@ rem Los valores de prueba se cambian en pruebas\datos-prueba.bat
 call "%~dp0datos-prueba.bat"
 title JMeter - Rendimiento (interfaz grafica)
 if not defined JMETER_HOME set "JMETER_HOME=C:\tools\apache-jmeter-5.6.3"
+if not exist "%JMETER_HOME%\bin\jmeter.bat" if exist "C:\jm\apache-jmeter-5.6.3\bin\jmeter.bat" set "JMETER_HOME=C:\jm\apache-jmeter-5.6.3"
+rem Con Java 25, JMeter pregunta "The file already exists" al pulsar Start. Con Java 21 no pasa.
+for /d %%D in (C:\sq\jre21\jdk-21*) do set "JM_LAUNCH=%%D\bin\java.exe"
 set "PLAN=%ROOT%\docs\resultados\jmeter\Brasas-Rendimiento.jmx"
 if /i "%~1"=="rp02" set "PLAN=%ROOT%\docs\resultados\jmeter\RP02.jmx"
 echo Requisito: 00-levantar-ambiente.bat abierto y datos semilla.
@@ -28,4 +31,4 @@ echo.
 echo ===== PASO 4: Repetir limpio =====
 echo   - Boton "Clear All" (Ctrl+E) antes de cada corrida.
 pause
-start "" "%JMETER_HOME%\bin\jmeter.bat" -t "%PLAN%" -JUSERS=%JM_USUARIOS% -JRAMP=%JM_RAMPA% -JLOOPS=%JM_REPETICIONES% -JJEFE_EMAIL=%JEFE_EMAIL% -JJEFE_PASS=%JEFE_PASS%
+start "" "%JMETER_HOME%\bin\jmeter.bat" -t "%PLAN%" -Jsave_automatically_before_run=false -JUSERS=%JM_USUARIOS% -JRAMP=%JM_RAMPA% -JLOOPS=%JM_REPETICIONES% -JJEFE_EMAIL=%JEFE_EMAIL% -JJEFE_PASS=%JEFE_PASS%

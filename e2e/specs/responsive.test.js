@@ -5,7 +5,7 @@ import { crearDriver, evidencia } from "../support/driver.js";
 import { USUARIOS } from "../config.js";
 import { LoginPage } from "../pages/LoginPage.js";
 
-const RUTAS = ["/dashboard", "/pedidos", "/inventory", "/menu", "/historial"];
+const RUTAS = process.env.RUTAS?.split(",") ?? ["/dashboard", "/pedidos", "/inventory", "/menu", "/historial"];
 
 describe("Portabilidad · tablet 768 × 1024", { timeout: 120_000 }, () => {
   let driver, login;

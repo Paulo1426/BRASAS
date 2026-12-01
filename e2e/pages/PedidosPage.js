@@ -22,8 +22,13 @@ export class PedidosPage extends BasePage {
   async confirmarPedido() { await this.click(this.boton("Crear pedido")); }
 
   async completarPrimerPendiente(metodo = "Efectivo") {
+    const completar = By.xpath("//button[normalize-space(.)='Completar']");
+    await this.visible(completar);
+    const antes = (await this.driver.findElements(completar)).length;
     await this.click(By.xpath("(//button[normalize-space(.)='Completar'])[1]"));
     await this.click(By.xpath(`//button[.//p[normalize-space(.)='${metodo}']]`));
     await this.click(this.boton("Confirmar"));
+    // el modal se cierra antes de que responda la API: esperar a que la tarjeta quede completada
+    await this.driver.wait(async () => (await this.driver.findElements(completar)).length < antes, 10_000);
   }
 }
