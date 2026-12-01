@@ -1,3 +1,4 @@
+const { randomInt } = require("crypto");
 const db = require("../../shared/database/db");
 const bcrypt = require("bcrypt");
 class UsersService {
@@ -118,7 +119,7 @@ class UsersService {
         let codigo;
         let intentos = 0;
         do {
-            codigo = String(Math.floor(100000 + Math.random() * 900000));
+            codigo = String(randomInt(100000, 1000000)); // DEF-22: generador criptográfico
             const existe = await db.query(
                 "SELECT id FROM usuarios WHERE codigo_invitacion = $1",
                 [codigo]

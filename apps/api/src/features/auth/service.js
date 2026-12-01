@@ -4,7 +4,7 @@ const jwt = require('jsonwebtoken');
 const historialService = require('../historial/historial.service');
 const { TIPOS_ACCION, ENTIDADES } = require('../../shared/constants/audit');
 
-const EXPIRES_IN = '8h';
+const EXPIRES_IN = '30m'; // DEF-09 (RNF-02): se renueva con cada petición
 function signToken(payload) {
   return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: EXPIRES_IN });
 }
@@ -24,7 +24,8 @@ class AuthService {
 
     await db.query('UPDATE usuarios SET ultimo_acceso = NOW() WHERE id = $1', [usuario.id]);
 
-    const rol = (usuario.rol_nombre || '').toUpperCase();
+    const nombreRol = (usuario.rol_nombre || '').toUpperCase();
+    const rol = nombreRol === 'ADMINISTRADOR' ? 'ADMIN' : nombreRol;
     const user = { id: usuario.id, nombre: usuario.nombre, email: usuario.email, rol, local_id: usuario.local_id };
     const token = signToken({ id: user.id, rol, rol_id: usuario.rol_id, local_id: usuario.local_id, email: user.email });
 

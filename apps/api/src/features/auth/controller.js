@@ -16,6 +16,9 @@ const login = async (req, res) => {
         .status(401)
         .json({ message: "Email o contraseña incorrectos" });
     }
+    if (error.message === "USER_INACTIVE") {
+      return res.status(403).json({ message: "El usuario está inactivo" });
+    }
     console.error("Error en login:", error);
     res.status(500).json({ message: "Error interno del servidor" });
   }

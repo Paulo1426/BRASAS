@@ -26,7 +26,7 @@ const getHistorial = async (req, res) => {
       req.user.rol,
       req.user.id,
       req.user.local_id,
-      { usuario_id, rol, accion, entidad, fecha_inicio, fecha_fin, page, limit },
+      { usuario_id, rol, tipo_accion: accion, accion, entidad, fecha_inicio, fecha_fin, page, limit },
     );
     res.status(200).json(result);
   } catch (error) {

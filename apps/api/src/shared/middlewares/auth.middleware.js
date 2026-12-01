@@ -22,6 +22,9 @@ const verifyToken = (req, res, next) => {
         // Normalizar rol a mayúsculas para comparaciones consistentes
         if (decoded.rol) decoded.rol = decoded.rol.toUpperCase();
         req.user = decoded;
+        // DEF-09: cada petición válida entrega un token nuevo; sin actividad vence a los 30 minutos.
+        const { iat, exp, lastActivity, ...datos } = decoded;
+        res.setHeader?.('X-Token', jwt.sign(datos, process.env.JWT_SECRET, { expiresIn: '30m' }));
         next();
     } catch (error) {
         if (error.name === 'TokenExpiredError') {
