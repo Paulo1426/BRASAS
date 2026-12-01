@@ -47,8 +47,15 @@ Monorepo con dos aplicaciones independientes.
 ## Instalación y ejecución
 
 ### Requisitos previos
-- Node.js 18+
-- Cuenta en Supabase (o PostgreSQL local)
+- Node.js `^20.19.0` o `>=22.12.0` (lo exige Vite 8; Node 18 no sirve)
+- Cuenta en Supabase (o un PostgreSQL con SSL activado)
+
+### Obtener el código
+
+```bash
+git clone https://github.com/Paulo1426/BRASAS.git
+cd BRASAS
+```
 
 ### Backend
 
@@ -57,8 +64,7 @@ cd apps/api
 npm install
 ```
 
-Crear archivo `.env` en `apps/api/`:
-
+Crear archivo `.env` en `apps/api/` con las [variables de entorno](#variables-de-entorno).
 
 ```bash
 npm run dev    # desarrollo con nodemon
@@ -72,6 +78,8 @@ cd apps/web
 npm install
 npm run dev
 ```
+
+Abrir `http://localhost:5173`. La API solo acepta ese origen (CORS): si Vite arranca en otro puerto, el inicio de sesión falla.
 
 ---
 
@@ -111,7 +119,7 @@ Cada mutación exitosa (POST, PUT, PATCH, DELETE con status 2xx) se registra aut
 
 ## Autenticación y roles
 
-JWT stateless con expiración de **8 horas**. El token se firma con `JWT_SECRET` y contiene: `id`, `rol`, `rol_id`, `local_id`, `email`.
+JWT stateless que vence tras **30 minutos sin actividad**: cada petición válida entrega un token nuevo en la cabecera `X-Token`. El token se firma con `JWT_SECRET` y contiene: `id`, `rol`, `rol_id`, `local_id`, `email`. Tras 5 contraseñas erradas para el mismo correo e IP, el login se bloquea 15 minutos.
 
 ### Roles
 
@@ -299,8 +307,22 @@ ADMIN gestiona todos los usuarios. JEFE ve y gestiona su equipo, genera códigos
 
 ### Backend (`apps/api/.env`)
 
+```env
+DB_HOST=
+DB_PORT=6543        # pooler de transacciones de Supabase
+DB_NAME=postgres
+DB_USER=
+DB_PASSWORD=
+JWT_SECRET=         # cadena larga y aleatoria
+PORT=3000           # opcional
+```
+
+El archivo no está en git y no debe subirse. Compártelo por un medio privado.
+
+Con una base de datos propia, el esquema debe incluir el trigger `trg_aplicar_movimiento`; sin él, los movimientos de inventario no cambian el stock.
+
 ### Frontend
-Sin variables de entorno requeridas en desarrollo. La URL base de la API está en `apps/web/src/services/api.js`.
+Sin variables de entorno requeridas en desarrollo. `VITE_API_URL` es opcional (por defecto `http://localhost:3000/api/v1`).
 
 ---
 
@@ -331,4 +353,4 @@ Tablas principales inferidas del código:
 - `pedido_items` — detalle de productos por pedido
 - `historial` — log de auditoría de acciones
 
-Pool de conexión limitado a **3 conexiones máximas** para respetar el límite del tier gratuito de Supabase (15 conexiones totales). Reconexión automática con reintentos cada 5 segundos.
+Pool de conexión limitado a **10 conexiones máximas** para respetar el límite del tier gratuito de Supabase (15 conexiones totales). Reconexión automática con reintentos cada 5 segundos.
