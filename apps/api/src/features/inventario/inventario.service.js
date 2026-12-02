@@ -115,7 +115,8 @@ class InventarioService {
       await client.query('BEGIN');
 
       const insumoResult = await client.query(
-        'SELECT stock_actual, stock_minimo FROM insumos WHERE id = $1 AND local_id IS NOT DISTINCT FROM $2',
+        // FOR UPDATE: sin este bloqueo, dos movimientos del mismo insumo se interbloquean (la FK y el trigger piden la misma fila)
+        'SELECT stock_actual, stock_minimo FROM insumos WHERE id = $1 AND local_id IS NOT DISTINCT FROM $2 FOR UPDATE',
         [data.insumo_id, data.local_id]
       );
       const insumo = insumoResult.rows[0];
