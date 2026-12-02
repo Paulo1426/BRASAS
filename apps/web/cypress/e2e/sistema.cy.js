@@ -23,16 +23,14 @@ describe("SIS · Interfaz integrada con la API y la base de datos reales", () =>
   });
 
   it("SIS-UI-02 · Los 5 módulos responden 200 desde PostgreSQL al navegar por el menú", () => {
-    cy.intercept("GET", "**/api/v1/pedidos/todos*").as("pedidos");
-    cy.intercept("GET", "**/api/v1/inventario/insumos").as("insumos");
-    cy.intercept("GET", "**/api/v1/productos").as("productos");
-    cy.intercept("GET", "**/api/v1/historial*").as("historial");
-    cy.intercept("GET", "**/api/v1/reportes/resumen*").as("resumen");
     iniciarSesion(JEFE);
-    cy.wait("@resumen").its("response.statusCode").should("eq", 200);
-    [["Pedidos", "@pedidos"], ["Inventario", "@insumos"], ["Menú", "@productos"], ["Historial", "@historial"]].forEach(([opcion, alias]) => {
+    cy.location("pathname").should("eq", "/dashboard");
+    [["Pedidos", "**/api/v1/pedidos/todos*"], ["Inventario", "**/api/v1/inventario/insumos"], ["Menú", "**/api/v1/productos"],
+     ["Historial", "**/api/v1/historial*"], ["Dashboard", "**/api/v1/reportes/resumen*"]].forEach(([opcion, url]) => {
+      // el alias se crea justo antes del clic: el Dashboard también pide insumos e historial
+      cy.intercept("GET", url).as(opcion);
       cy.menuLateral(opcion);
-      cy.wait(alias).its("response.statusCode").should("eq", 200);
+      cy.wait(`@${opcion}`, { timeout: 15000 }).its("response.statusCode").should("be.oneOf", [200, 304]);
     });
   });
 

@@ -35,8 +35,8 @@ describe("P3 · Inventario (InventoryPage + useInventoryStore + inventoryService
     cy.intercept("GET", `${API}/inventario/insumos`, { body: INSUMOS }).as("insumos");
     cy.mount(<InventoryPage />);
     cy.wait("@insumos");
-    cy.contains("h3", "Punta de anca").should("exist");
-    cy.contains("h3", "Sal marina").should("exist");
+    cy.contains("h2", "Punta de anca").should("exist");
+    cy.contains("h2", "Sal marina").should("exist");
     cy.contains("Crítico").should("exist");                         // 1,5 kg con mínimo 3 kg
   });
 
@@ -48,7 +48,7 @@ describe("P3 · Inventario (InventoryPage + useInventoryStore + inventoryService
     cy.get('input[placeholder^="Ej: Carne de res"]').type("Carbón vegetal");
     cy.contains("button", "Crear insumo").click();
     cy.wait("@crear").its("request.body").should("include", { nombre: "Carbón vegetal", tipo: "insumo" });
-    cy.contains("h3", "Carbón vegetal").should("exist");
+    cy.contains("h2", "Carbón vegetal").should("exist");
   });
 });
 
