@@ -29,11 +29,11 @@ const ActionHistory = ({ history }) => {
 
   return (
     <div className="glass rounded-2xl p-5 animate-fade-in-up stagger-7 opacity-0">
-      <h3 className="text-lg font-heading font-bold text-[#2a1810] flex items-center gap-2 mb-5">
+      <h2 className="text-lg font-heading font-bold text-[#2a1810] flex items-center gap-2 mb-5">
         <FiEdit3 className="text-orange-400" />
         Historial de Acciones
-      </h3>
-      <div className="max-h-80 overflow-y-auto space-y-1 pr-1">
+      </h2>
+      <div tabIndex={0} role="region" aria-label="Historial de acciones" className="max-h-80 overflow-y-auto space-y-1 pr-1">
         {history.map((action) => {
           const { icon: Icon, color } = getIconByType(action.tipo);
 

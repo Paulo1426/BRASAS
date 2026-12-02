@@ -14,19 +14,19 @@ export const HistoryFilters = ({ config, filtros, onChange, usuarios = [] }) => 
         {filters.includes("usuario_id") && (
           <div className="flex-1 min-w-[160px]">
             {usuarios.length > 0 ? (
-              <select value={filtros.usuario_id || ""} onChange={handle("usuario_id")} className={inputClass}>
+              <select aria-label="Usuario" value={filtros.usuario_id || ""} onChange={handle("usuario_id")} className={inputClass}>
                 <option value="">Todos los usuarios</option>
                 {usuarios.map((u) => <option key={u.id} value={u.id}>{u.nombre}</option>)}
               </select>
             ) : (
-              <input type="text" placeholder="ID de usuario" value={filtros.usuario_id || ""} onChange={handle("usuario_id")} className={inputClass} />
+              <input aria-label="ID de usuario" type="text" placeholder="ID de usuario" value={filtros.usuario_id || ""} onChange={handle("usuario_id")} className={inputClass} />
             )}
           </div>
         )}
 
         {filters.includes("accion") && (
           <div className="flex-1 min-w-[130px]">
-            <select value={filtros.accion || ""} onChange={handle("accion")} className={inputClass}>
+            <select aria-label="Acción" value={filtros.accion || ""} onChange={handle("accion")} className={inputClass}>
               <option value="">Todas las acciones</option>
               {TIPOS_ACCION.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
@@ -35,7 +35,7 @@ export const HistoryFilters = ({ config, filtros, onChange, usuarios = [] }) => 
 
         {filters.includes("entidad") && entidades?.length > 0 && (
           <div className="flex-1 min-w-[130px]">
-            <select value={filtros.entidad || ""} onChange={handle("entidad")} className={inputClass}>
+            <select aria-label="Entidad" value={filtros.entidad || ""} onChange={handle("entidad")} className={inputClass}>
               <option value="">Todas las entidades</option>
               {entidades.map((e) => <option key={e} value={e}>{e}</option>)}
             </select>
@@ -44,13 +44,13 @@ export const HistoryFilters = ({ config, filtros, onChange, usuarios = [] }) => 
 
         {filters.includes("fecha_inicio") && (
           <div className="flex-1 min-w-[140px]">
-            <input type="date" value={filtros.fecha_inicio || ""} onChange={handle("fecha_inicio")} className={inputClass} />
+            <input aria-label="Desde" type="date" value={filtros.fecha_inicio || ""} onChange={handle("fecha_inicio")} className={inputClass} />
           </div>
         )}
 
         {filters.includes("fecha_fin") && (
           <div className="flex-1 min-w-[140px]">
-            <input type="date" value={filtros.fecha_fin || ""} onChange={handle("fecha_fin")} className={inputClass} />
+            <input aria-label="Hasta" type="date" value={filtros.fecha_fin || ""} onChange={handle("fecha_fin")} className={inputClass} />
           </div>
         )}
 

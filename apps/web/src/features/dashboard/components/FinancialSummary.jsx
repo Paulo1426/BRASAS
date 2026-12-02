@@ -7,10 +7,10 @@ const FinancialSummary = ({ financial }) => {
 
   return (
     <div className="glass rounded-2xl p-5 animate-fade-in-up stagger-5 opacity-0">
-      <h3 className="text-lg font-heading font-bold text-[#2a1810] flex items-center gap-2 mb-5">
+      <h2 className="text-lg font-heading font-bold text-[#2a1810] flex items-center gap-2 mb-5">
         <FiTrendingUp className="text-orange-400" />
         Resumen Contable
-      </h3>
+      </h2>
       <div className="grid grid-cols-3 gap-3 mb-4">
         <div className="glass rounded-xl p-3 text-center">
           <FiDollarSign className="text-green-400 text-lg mx-auto mb-1.5" />

@@ -5,10 +5,10 @@ export const TopProducts = ({ products }) => {
 
   return (
     <div className="glass rounded-2xl p-5 mb-5 animate-fade-in-up opacity-0">
-      <h3 className="text-lg font-heading font-bold text-[#2a1810] flex items-center gap-2 mb-4">
+      <h2 className="text-lg font-heading font-bold text-[#2a1810] flex items-center gap-2 mb-4">
         <FaChartLine className="text-orange-400" />
         Productos más rentables
-      </h3>
+      </h2>
       <div className="space-y-2">
         {products.map((prod, i) => (
           <div key={i} className="flex items-center justify-between py-2 px-3 rounded-xl bg-white/[0.02]">

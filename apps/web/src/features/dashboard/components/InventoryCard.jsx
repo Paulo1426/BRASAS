@@ -21,12 +21,12 @@ const InventoryCard = ({ inventory }) => {
 
   return (
     <div className="glass rounded-2xl p-5 animate-fade-in-up stagger-6 opacity-0">
-      <h3 className="text-lg font-heading font-bold text-[#2a1810] flex items-center gap-2 mb-5">
+      <h2 className="text-lg font-heading font-bold text-[#2a1810] flex items-center gap-2 mb-5">
         <FiPackage className="text-orange-400" />
         Stock de Insumos
-      </h3>
+      </h2>
 
-      <div className="max-h-80 overflow-y-auto space-y-2.5 pr-1">
+      <div tabIndex={0} role="region" aria-label="Stock de insumos" className="max-h-80 overflow-y-auto space-y-2.5 pr-1">
           {items.map((item) => {
             const status     = getStockStatus(item);
             const percentage = getStockPercentage(item);

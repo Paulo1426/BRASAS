@@ -117,7 +117,7 @@ export const Sidebar = () => {
             </h1>
             <p className="text-[10px] text-[#f5ead6]/82 font-mono tracking-wider">v2.0</p>
           </div>
-          <button onClick={() => setMobileOpen(false)}
+          <button onClick={() => setMobileOpen(false)} aria-label="Cerrar menú"
             className="lg:hidden w-7 h-7 rounded-lg flex items-center justify-center text-[#f5ead6]/88 hover:text-[#fff9ec] transition-colors">
             <FaTimes className="text-xs" />
           </button>
@@ -145,7 +145,7 @@ export const Sidebar = () => {
                   <button key={item.path} onClick={() => handleNav(item.path)}
                     className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-150 text-left group relative
                       ${isActive
-                        ? "bg-[#ff6b35] text-[#fff9ec] shadow-md shadow-black/30"
+                        ? "bg-[#c2410c] text-[#fff9ec] shadow-md shadow-black/30"
                         : "text-[#f5ead6]/95 hover:text-[#fff9ec] hover:bg-[#f5ead6]/10"
                       }`}>
                     {/* Active indicator */}
@@ -185,7 +185,7 @@ export const Sidebar = () => {
   return (
     <>
       {/* Mobile toggle */}
-      <button onClick={() => setMobileOpen(!mobileOpen)}
+      <button onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
         className="fixed top-4 left-4 z-50 w-10 h-10 bg-[#2a1810] border border-[#f5ead6]/20 rounded-xl flex items-center justify-center text-[#f5ead6]/95 hover:text-[#fff9ec] transition-all lg:hidden shadow-lg">
         {mobileOpen ? <FaTimes /> : <FaBars />}
       </button>

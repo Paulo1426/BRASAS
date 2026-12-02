@@ -28,7 +28,7 @@ const InventoryCard = ({ item, onEdit, onDelete }) => {
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 mb-0.5">
-              <h3 className="text-base font-semibold text-[#2a1810] font-body truncate">{item.nombre}</h3>
+              <h2 className="text-base font-semibold text-[#2a1810] font-body truncate">{item.nombre}</h2>
               {cat
                 ? <span className={`text-[10px] px-2 py-0.5 rounded-full border font-medium ${cat.color}`}>{cat.label}</span>
                 : item.tipo && <span className="text-[10px] px-2 py-0.5 rounded-full border font-medium text-white/78 bg-white/[0.04] border-white/[0.08]">{item.tipo}</span>
@@ -82,13 +82,13 @@ const InventoryCard = ({ item, onEdit, onDelete }) => {
 
           <div className="flex items-center gap-1 shrink-0">
             {onEdit && (
-              <button onClick={() => onEdit(item)}
+              <button onClick={() => onEdit(item)} aria-label={`Editar ${item.nombre}`}
                 className="w-8 h-8 rounded-lg flex items-center justify-center text-white/70 hover:text-orange-400 hover:bg-orange-500/10 transition-all">
                 <FaEdit className="text-xs" />
               </button>
             )}
             {onDelete && (
-              <button onClick={() => onDelete(item.id)}
+              <button onClick={() => onDelete(item.id)} aria-label={`Eliminar ${item.nombre}`}
                 className="w-8 h-8 rounded-lg flex items-center justify-center text-white/70 hover:text-red-400 hover:bg-red-500/10 transition-all">
                 <FaTrash className="text-xs" />
               </button>
