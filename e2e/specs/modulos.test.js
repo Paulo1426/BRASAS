@@ -102,7 +102,7 @@ describe("Módulos · Jefe (Menú, Pedidos, Análisis, Mi Equipo)", { timeout: 3
   it("MN-03 · Eliminar producto lo quita del menú", async () => {
     const tr = await p.visible(fila(NUEVO.producto.nombre));
     await tr.findElement(xp(".//td[last()]//button[last()]")).click();
-    await p.click(xp("//h3[normalize-space(.)='Eliminar producto']/ancestor::div[contains(@class,'relative')][1]//button[normalize-space(.)='Eliminar']"));
+    await p.click(xp("//h3[normalize-space(.)='Eliminar producto']/ancestor::div[contains(@class,'max-w-sm')][1]//button[normalize-space(.)='Eliminar']"));
     await driver.wait(async () => (await p.contar(fila(NUEVO.producto.nombre))) === 0, TIMEOUT);
     await evidencia(driver, "MN-03", 1, "producto-eliminado");
   });

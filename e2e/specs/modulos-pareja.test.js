@@ -102,14 +102,14 @@ describe("Módulos de la pareja · rol JEFE", { timeout: 300_000 }, () => {
   });
 
   it("DB-03 · Las secciones del dashboard terminan de cargar y muestran el historial", async () => {
-    const seccion = xp("//h3[contains(., 'Historial de Acciones')]");
+    const seccion = xp("//h2[contains(., 'Historial de Acciones')]");
     // Antes de DEF-17 esta sección se quedaba cargando para siempre.
     await driver.wait(async () => (await dash.contar(seccion)) === 1
       && (await dash.contar(By.css('.animate-pulse'))) === 0, TIMEOUT);
     await driver.executeScript("document.evaluate(arguments[0], document, null, 9, null).singleNodeValue.scrollIntoView({block:'center'})",
-      "//h3[contains(., 'Historial de Acciones')]");
+      "//h2[contains(., 'Historial de Acciones')]");
     await driver.sleep(1500);
-    assert.ok((await dash.contar(xp("//h3[contains(., 'Historial de Acciones')]/following-sibling::div/div"))) > 0, "El historial está vacío");
+    assert.ok((await dash.contar(xp("//h2[contains(., 'Historial de Acciones')]/following-sibling::div/div"))) > 0, "El historial está vacío");
     await evidencia(driver, "DB-03", 1, "secciones");
   });
 

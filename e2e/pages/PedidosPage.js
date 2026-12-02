@@ -22,13 +22,15 @@ export class PedidosPage extends BasePage {
   async confirmarPedido() { await this.click(this.boton("Crear pedido")); }
 
   async completarPrimerPendiente(metodo = "Efectivo") {
-    const completar = By.xpath("//button[normalize-space(.)='Completar']");
+    const completar = By.xpath("(//button[normalize-space(.)='Completar'])[1]");
     await this.visible(completar);
-    const antes = (await this.driver.findElements(completar)).length;
-    await this.click(By.xpath("(//button[normalize-space(.)='Completar'])[1]"));
+    // se sigue la tarjeta por su número, no por el conteo: otros pedidos pendientes pueden aparecer al recargar la lista
+    const tarjeta = By.xpath("(//button[normalize-space(.)='Completar'])[1]/ancestor::div[contains(@class,'glass-hover')][1]");
+    const numero = (await (await this.visible(tarjeta)).getText()).match(/#(\w+)/)[1];
+    await this.click(completar);
     await this.click(By.xpath(`//button[.//p[normalize-space(.)='${metodo}']]`));
     await this.click(this.boton("Confirmar"));
-    // el modal se cierra antes de que responda la API: esperar a que la tarjeta quede completada
-    await this.driver.wait(async () => (await this.driver.findElements(completar)).length < antes, 10_000);
+    // el modal se cierra antes de que responda la API: esperar a que esa tarjeta quede completada
+    await this.visible(By.xpath(`//div[contains(@class,'glass-hover')][contains(.,'#${numero}')][.//span[contains(.,'Completado')]]`));
   }
 }
