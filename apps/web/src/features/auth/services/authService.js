@@ -1,12 +1,16 @@
 import api from "../../../services/api";
 
+const guardarSesion = (data) => {
+  const user = { ...data.user, rol: (data.user.rol || "").toUpperCase() };
+  localStorage.setItem("brasas_token", data.token);
+  localStorage.setItem("brasas_user", JSON.stringify(user));
+  return user;
+};
+
 export const authService = {
   async login(email, password) {
     const { data } = await api.post("/auth/login", { email, password });
-    const user = { ...data.user, rol: (data.user.rol || "").toUpperCase() };
-    localStorage.setItem("brasas_token", data.token);
-    localStorage.setItem("brasas_user", JSON.stringify(user));
-    return user;
+    return guardarSesion(data);
   },
 
   async register(nombre, email, password, tipo_registro = "jefe", codigo_invitacion = null) {
@@ -15,10 +19,12 @@ export const authService = {
       body.codigo_invitacion = codigo_invitacion;
     }
     const { data } = await api.post("/auth/register", body);
-    const user = { ...data.user, rol: (data.user.rol || "").toUpperCase() };
-    localStorage.setItem("brasas_token", data.token);
-    localStorage.setItem("brasas_user", JSON.stringify(user));
-    return user;
+    return guardarSesion(data);
+  },
+
+  async googleLogin(accessToken) {
+    const { data } = await api.post("/auth/google", { access_token: accessToken });
+    return guardarSesion(data);
   },
 
   getCurrentUser() {

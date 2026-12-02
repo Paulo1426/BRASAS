@@ -39,6 +39,19 @@ export const useAuthStore = create((set) => ({
     }
   },
 
+  googleLogin: async (accessToken) => {
+    set({ isLoading: true, error: null });
+    try {
+      const user = await authService.googleLogin(accessToken);
+      set({ user, isAuthenticated: true, isLoading: false });
+      return user;
+    } catch (error) {
+      const msg = error.response?.data?.message || error.message;
+      set({ error: msg, isLoading: false });
+      throw error;
+    }
+  },
+
   logout: () => {
     authService.logout();
     set({ user: null, isAuthenticated: false, error: null });

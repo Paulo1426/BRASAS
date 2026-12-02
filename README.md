@@ -321,8 +321,30 @@ El archivo no está en git y no debe subirse. Compártelo por un medio privado.
 
 Con una base de datos propia, el esquema debe incluir el trigger `trg_aplicar_movimiento`; sin él, los movimientos de inventario no cambian el stock.
 
-### Frontend
-Sin variables de entorno requeridas en desarrollo. `VITE_API_URL` es opcional (por defecto `http://localhost:3000/api/v1`).
+### Frontend (`apps/web/.env.local`)
+
+```env
+VITE_API_URL=http://localhost:3000/api/v1   # opcional
+VITE_SUPABASE_URL=https://<proyecto>.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+```
+
+`VITE_API_URL` es opcional. `VITE_SUPABASE_*` solo se usa para el botón **Continuar con Google**; sin esas variables el resto del login funciona igual.
+
+#### Habilitar el acceso con Google
+
+El código ya está preparado, pero el proveedor se activa desde el panel del proyecto (no desde el repositorio):
+
+1. En Google Cloud Console creá un cliente OAuth de tipo **Aplicación web**.
+2. Agregá como URI de redirección autorizado: `https://<proyecto>.supabase.co/auth/v1/callback`.
+3. En Supabase → **Authentication → Providers → Google**, activá el proveedor y pegá el Client ID y el Client Secret.
+4. En Supabase → **Authentication → URL Configuration**, configurá:
+   - Site URL: `http://localhost:5173`
+   - Redirect URLs: `http://localhost:5173/auth/callback` y la URL equivalente de producción.
+5. Copiá `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` a `apps/web/.env.local` y a las variables del hosting.
+6. La API valida el token contra Supabase: necesita `SUPABASE_URL`/`SUPABASE_ANON_KEY` o `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY` en `apps/api/.env`.
+
+El botón inicia sesión sobre cuentas **ya registradas** en Brasas OS; no crea locales nuevos automáticamente.
 
 ---
 

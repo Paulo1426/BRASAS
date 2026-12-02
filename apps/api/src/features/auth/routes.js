@@ -94,6 +94,41 @@ router.post('/login', limitarLogin, authController.login);
 
 /**
  * @swagger
+ * /auth/google:
+ *   post:
+ *     summary: Iniciar sesión con Google
+ *     description: >
+ *       Recibe el access token de Supabase Auth emitido por Google, valida la
+ *       identidad contra Supabase y devuelve el JWT propio de Brasas OS.
+ *       El correo debe pertenecer a un usuario ya registrado.
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [access_token]
+ *             properties:
+ *               access_token:
+ *                 type: string
+ *                 description: Access token de la sesión de Supabase Auth
+ *     responses:
+ *       200:
+ *         description: Login exitoso
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/AuthResponse'
+ *       401:
+ *         description: Token de Google inválido o vencido
+ *       404:
+ *         description: No existe una cuenta de Brasas OS con ese correo
+ */
+router.post('/google', authController.google);
+
+/**
+ * @swagger
  * /auth/me:
  *   get:
  *     summary: Obtener usuario autenticado 🔒

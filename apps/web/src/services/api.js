@@ -25,8 +25,12 @@ api.interceptors.response.use(
     return response;
   },
   (error) => {
-    // El 401 del propio login es "credenciales inválidas": recargar borraría el mensaje de error.
-    if (error.response?.status === 401 && !error.config?.url?.includes("/auth/login")) {
+    // El 401 del propio login (o del canje de Google) es "credenciales inválidas":
+    // recargar borraría el mensaje de error.
+    const esLogin =
+      error.config?.url?.includes("/auth/login") ||
+      error.config?.url?.includes("/auth/google");
+    if (error.response?.status === 401 && !esLogin) {
       localStorage.removeItem("brasas_token");
       localStorage.removeItem("brasas_user");
       window.location.href = "/login";

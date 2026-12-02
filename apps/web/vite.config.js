@@ -4,10 +4,11 @@ import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 
 // DEF-20: cabeceras de seguridad. La CSP solo admite el origen de la API configurada.
-function cabecerasSeguridad(apiUrl) {
+function cabecerasSeguridad(apiUrl, supabaseUrl) {
   const api = apiUrl.startsWith("http") ? ` ${new URL(apiUrl).origin}` : "";
+  const supabase = supabaseUrl?.startsWith("http") ? ` ${new URL(supabaseUrl).origin}` : "";
   return {
-    "Content-Security-Policy": `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'${api}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`,
+    "Content-Security-Policy": `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'${api}${supabase}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`,
     "X-Frame-Options": "DENY",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -26,7 +27,10 @@ const archivoCabeceras = (cabeceras) => ({
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
-  const cabeceras = cabecerasSeguridad(env.VITE_API_URL || "http://localhost:3000/api/v1");
+  const cabeceras = cabecerasSeguridad(
+    env.VITE_API_URL || "http://localhost:3000/api/v1",
+    env.VITE_SUPABASE_URL || "",
+  );
   return {
     preview: { headers: cabeceras },
     plugins: [

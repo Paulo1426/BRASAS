@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 import { useAuthStore } from "../features/auth/stores/useAuthStore";
 import { LoginPage } from "../features/auth/components/LoginPage";
 import { RegisterPage } from "../features/auth/components/RegisterPage";
+import { AuthCallbackPage } from "../features/auth/components/AuthCallbackPage";
 import { LandingPage } from "../features/landing/components/LandingPage";
 import DashboardPage from "../features/dashboard/components/DashboardPage";
 import { InventoryPage } from "../features/inventory/components/InventoryPage";
@@ -69,6 +70,12 @@ export const router = createBrowserRouter([
         <RegisterPage />
       </PublicRoute>
     ),
+  },
+  {
+    // No va dentro de PublicRoute: debe procesar el retorno de Supabase
+    // incluso si el usuario ya tenía una sesión local.
+    path: "/auth/callback",
+    element: <AuthCallbackPage />,
   },
   // Rutas protegidas
   {
